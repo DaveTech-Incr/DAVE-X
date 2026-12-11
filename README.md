@@ -23,12 +23,12 @@ Pair your number and copy the session ID:
 
 | Platform | |
 |---|---|
-| DavexTech Host | [![Deploy to DavexTech Host](https://img.shields.io/badge/Deploy-DavexTech%20Host-111111?style=for-the-badge&logo=whatsapp&logoColor=white)](https://davextechhost.zone.id/dashboard/deploy?template=https%3A%2F%2Fgithub.com%2FDavex-254%2FDAVE-X) |
-| Heroku | [![Deploy to Heroku](https://img.shields.io/badge/Deploy-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://heroku.com/deploy?template=https://github.com/Davex-254/DAVE-X) |
-| Railway | [![Deploy to Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/new/template?template=https://github.com/Davex-254/DAVE-X) |
-| Render | [![Deploy to Render](https://img.shields.io/badge/Deploy-Render-000000?style=for-the-badge&logo=render&logoColor=46E3B7)](https://render.com/deploy?repo=https://github.com/Davex-254/DAVE-X) |
-| Koyeb | [![Deploy to Koyeb](https://img.shields.io/badge/Deploy-Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com/deploy?type=git&repository=github.com/Davex-254/DAVE-X&branch=main&name=dave-x) |
-| Replit | [![Run on Replit](https://img.shields.io/badge/Run-Replit-F26207?style=for-the-badge&logo=replit&logoColor=white)](https://replit.com/github/Davex-254/DAVE-X) |
+| DavexTech Host | [![Deploy to DavexTech Host](https://img.shields.io/badge/Deploy-DavexTech%20Host-111111?style=for-the-badge&logo=whatsapp&logoColor=white)](https://davextechhost.zone.id/dashboard/deploy?template=https%3A%2F%2Fgithub.com%2FDavex-254%2FDave-x-Bot) |
+| Heroku | [![Deploy to Heroku](https://img.shields.io/badge/Deploy-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://heroku.com/deploy?template=https://github.com/Davex-254/Dave-x-Bot) |
+| Railway | [![Deploy to Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/new/template?template=https://github.com/Davex-254/Dave-x-Bot) |
+| Render | [![Deploy to Render](https://img.shields.io/badge/Deploy-Render-000000?style=for-the-badge&logo=render&logoColor=46E3B7)](https://render.com/deploy?repo=https://github.com/Davex-254/Dave-x-Bot) |
+| Koyeb | [![Deploy to Koyeb](https://img.shields.io/badge/Deploy-Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com/deploy?type=git&repository=github.com/Davex-254/Dave-x-Bot&branch=main&name=dave-x) |
+| Replit | [![Run on Replit](https://img.shields.io/badge/Run-Replit-F26207?style=for-the-badge&logo=replit&logoColor=white)](https://replit.com/github/Davex-254/Dave-x-Bot) |
 
 Panels and VPS work too — upload the files, set your session, start.
 
