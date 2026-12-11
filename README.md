@@ -22,11 +22,11 @@ Pair your number and copy the session ID:
 
 | Platform | |
 |---|---|
-| Heroku | [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy) |
-| Railway | [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new) |
-| Render | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy) |
-| Koyeb | [![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy) |
-| Replit | [![Run on Replit](https://replit.com/badge/github/Davex-254/DAVE-X)](https://replit.com/github/Davex-254/DAVE-X) |
+| Heroku | [![Deploy to Heroku](https://img.shields.io/badge/Deploy-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://heroku.com/deploy?template=https://github.com/Davex-254/DAVE-X) |
+| Railway | [![Deploy to Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/new/template?template=https://github.com/Davex-254/DAVE-X) |
+| Render | [![Deploy to Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/deploy?repo=https://github.com/Davex-254/DAVE-X) |
+| Koyeb | [![Deploy to Koyeb](https://img.shields.io/badge/Deploy-Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com/deploy?type=git&repository=github.com/Davex-254/DAVE-X&branch=main&name=dave-x) |
+| Replit | [![Run on Replit](https://img.shields.io/badge/Run-Replit-F26207?style=for-the-badge&logo=replit&logoColor=white)](https://replit.com/github/Davex-254/DAVE-X) |
 
 Panels and VPS work too — upload the files, set your session, start.
 
