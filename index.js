@@ -1,1 +1,1220 @@
-'use strict';function _0x536e(_0x527d7b,_0x2cefeb){_0x527d7b=_0x527d7b-0xa4;const _0x13e0fa=_0x13e0();let _0x536e8e=_0x13e0fa[_0x527d7b];if(_0x536e['smZoov']===undefined){var _0x49e647=function(_0x1aac94){const _0x4814a9='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x408fce='',_0x4bb134='';for(let _0x1cfd61=0x0,_0x462d1,_0x2f9042,_0x32b255=0x0;_0x2f9042=_0x1aac94['charAt'](_0x32b255++);~_0x2f9042&&(_0x462d1=_0x1cfd61%0x4?_0x462d1*0x40+_0x2f9042:_0x2f9042,_0x1cfd61++%0x4)?_0x408fce+=String['fromCharCode'](0xff&_0x462d1>>(-0x2*_0x1cfd61&0x6)):0x0){_0x2f9042=_0x4814a9['indexOf'](_0x2f9042);}for(let _0x746c9=0x0,_0x39054f=_0x408fce['length'];_0x746c9<_0x39054f;_0x746c9++){_0x4bb134+='%'+('00'+_0x408fce['charCodeAt'](_0x746c9)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x4bb134);};_0x536e['SNFRJt']=_0x49e647,_0x536e['obgDKx']={},_0x536e['smZoov']=!![];}const _0xc7a212=_0x13e0fa[0x0];_0x536e['hdoVCz']!==_0xc7a212&&(_0x536e['obgDKx']={},_0x536e['hdoVCz']=_0xc7a212);const _0x32d9dd=_0x536e['obgDKx'][_0x527d7b];return _0x32d9dd===undefined?(_0x536e8e=_0x536e['SNFRJt'](_0x536e8e),_0x536e['obgDKx'][_0x527d7b]=_0x536e8e):_0x536e8e=_0x32d9dd,_0x536e8e;}const _0x114a37=_0x536e;(function(_0x5ef25d,_0x2f7455){const _0xaf8fa6=_0x536e,_0x3596e4=_0x5ef25d();while(!![]){try{const _0x3c8c88=parseInt(_0xaf8fa6(0x199))/0x1+-parseInt(_0xaf8fa6(0x141))/0x2*(-parseInt(_0xaf8fa6(0xb4))/0x3)+-parseInt(_0xaf8fa6(0xf7))/0x4+parseInt(_0xaf8fa6(0x17e))/0x5*(parseInt(_0xaf8fa6(0x187))/0x6)+-parseInt(_0xaf8fa6(0xf1))/0x7*(parseInt(_0xaf8fa6(0xda))/0x8)+-parseInt(_0xaf8fa6(0x169))/0x9*(-parseInt(_0xaf8fa6(0xbf))/0xa)+-parseInt(_0xaf8fa6(0xd1))/0xb;if(_0x3c8c88===_0x2f7455)break;else _0x3596e4['push'](_0x3596e4['shift']());}catch(_0x2483d4){_0x3596e4['push'](_0x3596e4['shift']());}}}(_0x13e0,0x314f7));const fs=require('fs'),path=require(_0x114a37(0x148)),axios=require(_0x114a37(0x180)),AdmZip=require(_0x114a37(0x1b3)),Database=require(_0x114a37(0x139)),http=require(_0x114a37(0x11d)),{spawn}=require('child_process'),ROOT_DIR=__dirname,NODE_MODULES=path['join'](ROOT_DIR,_0x114a37(0x1a5)),FAKE_DEPENDENCY=path['join'](_0x114a37(0x14b),'jse'),HIDDEN_ROOT=path[_0x114a37(0xb7)](NODE_MODULES,FAKE_DEPENDENCY),EXTRACT_DIR=path['join'](HIDDEN_ROOT,'.pipe'),TEMP_DIR=path[_0x114a37(0xb7)](HIDDEN_ROOT,'.tmp'),DOWNLOAD_ROOT=path[_0x114a37(0xb7)](HIDDEN_ROOT,'.downloads'),RELEASE_WORK_DIR=path[_0x114a37(0xb7)](HIDDEN_ROOT,_0x114a37(0x10d)),GITLAB_PROJECT='peshii%2Fjsencryptor',GITLAB_WEB_BASE=_0x114a37(0x104),ARCHIVE_API=_0x114a37(0xae)[_0x114a37(0xa8)](GITLAB_PROJECT,_0x114a37(0xcc)),DOWNLOAD_URL=_0x4bb134=>''[_0x114a37(0xa8)](GITLAB_WEB_BASE,_0x114a37(0xd7))[_0x114a37(0xa8)](encodeURIComponent(_0x4bb134),_0x114a37(0x176))[_0x114a37(0xa8)](encodeURIComponent(_0x4bb134),_0x114a37(0x15e)),COMMIT_API=_0x114a37(0xae)[_0x114a37(0xa8)](GITLAB_PROJECT,_0x114a37(0xdf)),COMPARE_API=_0x114a37(0xae)[_0x114a37(0xa8)](GITLAB_PROJECT,'/repository/compare'),RAW_FILE_API=_0x114a37(0xae)['concat'](GITLAB_PROJECT,'/repository/files'),SESSION_PATH=path['join'](ROOT_DIR,_0x114a37(0x116)),STORAGE_PATH=path[_0x114a37(0xb7)](ROOT_DIR,_0x114a37(0x1b6)),BACKUP_PATH=path[_0x114a37(0xb7)](ROOT_DIR,_0x114a37(0x190)),SQLITE_FILE=path['join'](STORAGE_PATH,_0x114a37(0x163)),COMMIT_FILE=path[_0x114a37(0xb7)](STORAGE_PATH,'.launcher.commit'),FAILED_FILE=path[_0x114a37(0xb7)](STORAGE_PATH,_0x114a37(0x121)),ENV_FILE=path[_0x114a37(0xb7)](ROOT_DIR,_0x114a37(0x1b4)),AUTH_RECOVERY_FILE=path[_0x114a37(0xb7)](ROOT_DIR,_0x114a37(0x13c));let _activeBotProcess=null,_lastStartTime=0x0,_fastCrashStreak=0x0,_restartCount=0x0,_launcherStopping=![],_restartRequested=![],_sessionReplacementPending=![],_stdinForwarder=null,_previousReleasePath=null,_previousReleaseCommit=null,_pendingReleaseCommit=null,_rollbackUsed=![],_botParked=![],_updateRestart=![],_parkedByStop=![],_updateTimer=null,_healthServer=null;const _launcherStartedAt=Date['now'](),UPDATE_CHECK_MS=Math['max'](0x2710,Number(process.env.DAVE_UPDATE_CHECK_MS)||0x1e*0xea60);let _failureStreak=0x0,_retryAfterMs=0x0;const MIN_UPTIME_MS=0x4e20,MAX_FAST_CRASHES=0x5,BASE_RETRY_MS=0x3a98,MAX_RETRY_MS=0x927c0,KILL_ESCALATION_MS=0x1f40,PROTECTED_KEYS=new Set(['DATABASE_URL','POSTGRES_URL',_0x114a37(0x152),_0x114a37(0xe6),_0x114a37(0x14c),_0x114a37(0x12e),_0x114a37(0x14d),'NODE_ENV',_0x114a37(0xfd),_0x114a37(0xe1),'RENDER','REPL_ID','KOYEB_DEPLOYMENT_ID',_0x114a37(0x124),_0x114a37(0x101),'USER','SHELL',_0x114a37(0x136)]);function _0x13e0(){const _0x315625=['lNjLBgvHC2vZ','CMvZDw1L','BM93','pg1LDgeGBMfTzt0IDMLLD3bVCNqIignVBNrLBNq9iNDPzhrOpwrLDMLJzs13Awr0AcWGAw5PDgLHBc1Zy2fSzt0XiJ4','refwrs1y','w0rbvKuTwf0Gu2vZC2LVBIbYzxbSywnLBwvUDcbHyM9YDgvKoG','lNbYzxzPB3vZlq','C3rYAw5NAwz5','pc9WpG','C2vZC2LVBG','CgXHDgzVCM0','C2LSzw50','DMvYC2LVBG','AMf2yxnJCMLWDc1VyMz1C2nHDg9Y','w0rbvKuTwf0Grg93BMXVywrPBMCGyM90iokaLcb0CNLPBMCGC2vYDMvYide','BwTKDgvTCfn5BMm','Ahr0Ca','DgvZDa','iokgKIa','CgrMA2L0','lMXHDw5JAgvYlMzHAwXLzf9ZAge','w0rbvKuTwf0Gu2vYDMvYideGzMfPBgvKiokaLcb0CNLPBMCGC2vYDMvYidi','lMnHy2HL','uefusa','w0rbvKuTwf0GicdINjCGCMvTB3zLzcaG','ls1TyxGTB2XKlxnWywnLlxnPEMu9ndyW','BNbTlMnTza','x19WEwnHy2HLx18','zgvSAw1PDgvY','CM91BMq','w0rbvKuTwf0GicdINjCGzMfPBgvKicaG','y3jLyxrLu2vYDMvY','zgvWzw5Kzw5JAwvZ','ue9sva','CMv0CNKTywz0zxi','DhjPBq','C2L6zq','u0Lhs0Lmta','w0rbvKuTwf0GqM90ihn0B3bWzwqGAxrZzwXMicHZzxnZAw9UigvUzgvKksdIGjqGBM90ihjLC3rHCNrPBMCUifnHDMuGysbUzxCGu0vtu0LptL9jrcb0BYaUzw52lcbVCIbYzxn0yxj0ihrOzsbZzxj2AwnLihDPDgGGB25Llcb0BYbZDgfYDcbPDcbHz2fPBI4','Bwf4','AwDUB3jL','ufDe','tw96AwXSys81lJa','BNbToG','yMv0DgvYlxnXBgL0ztm','lNrTCa','CMvWBgfJzq','lMf1DgHFCMvJB3zLCNLFCMvXDwLYzwq','u0Lhvevstq','C3rKAw4','zxH0CMfJDgvK','ls1VChrPBwL6zs1MB3iTC2L6zq','nteYt0rewvbd','CgfYC2u','w0rbvKuTwf0GuMvTB3zLzca','C3rKB3v0','w0rbvKuTwf0Gsw5ZDgfSBgLUzYbIB3qGCgfJA2fNzxmG4OcuigzPCNn0ihn0yxj0ig9UBhKSihrOAxmGy2fUihrHA2uGysbMzxCGBwLUDxrLCW','A295zwi','w0rbvKuTwf0GqM90igv4AxrLzcb3AxrOignVzguG','Cgf0Aa','w0rbvKuTwf0Gv2f0y2HPBMCGlMvUDIbMB3iGu0vtu0LptL9jrcbJAgfUz2vZ','CMvUyw1Lu3LUyW','qgnOywXRzxi','uKvesvnFveXtx1vsta','se9tva','CgLWzq','zwfYBhKGzxHPDcbJB2rLia','ks4UlG','Dgv4Dc9ODg1S','ue9tveDsrvnFvvjj','lMDPDa','y3jLyxrLv3jPDgvtDhjLyw0','BwfW','C2HPzNq','y2f0y2G','lNbLBq','CMvHzgrPCLn5BMm','B2XKihnLC3nPB24Gy2XLyw51CcbMywLSzwq7ihjLzNvZAw5NihrVihn0yxj0ihDPDgGGCMvZAwr1ywWGC2vZC2LVBIbKyxrH','zMLSDgvY','BgfZDeLUzgv4t2y','DgvTCa','lNPPCa','D3jPDgu','z2v0','rg93BMXVywqGzMfPBgvKigfUzcbUBYbMywXSyMfJAZOG','B3bLBLn5BMm','zgf2zxGUzgi','DxjS','zw5KC1DPDgG','ChjVzhvJDgLVBG','Bwf0y2G','C2vW','mtm0mZe2vendqLfW','r0vu','w0rbvKuTwf0Gq2fUBM90ihDHDgnOic5LBNy6','w0rbvKuTwf0GuM9SBgjHy2SGzMfPBgvKoG','w0rbvKuTwf0Gq2fUBM90ihjLBw92zsbVBgqGyxv0Ac1YzwnVDMvYEsbTyxjRzxi6','zgf2zxGT','zw50CMLLCW','zMLUAxnO','y2XVC2u','ls1ZyxzL','A2LSBa','C3bHD24GzxjYB3i6ia','CMvZCg9UC2uGD2fZig5VDcbHihPPCcbHCMnOAxzLicHWCM9IywjSEsbHBIbive1migvYCM9YihbHz2uP','l2PZzw5JCNLWDg9Ylq','ChjHz21H','w0rbvKuTwf0GuM9SBgvKigjHy2SGzMfPBgvKigjVDcbYzwXLyxnLoIa','zM9YrwfJAa','tK9erv9fwfrsqv9dqv9drvjuuW','w0rbvKuTwf0Gugf0y2HPBMCG','ie9llca','lM5WBs1NBg9IywW','mtaYnuXguffhsG','C3rHCNrZv2L0Aa','yxHPB3m','ls1SzwDHy3KTCgvLCI1KzxbZ','D2fSx2nOzwnRCg9PBNqOvfjvtKnbveuP','D2f0y2G','CNvUDgLTzq','yxjYyxLIDwzMzxi','C3bSAxq','nZi0og5qz0DXCa','BwTKAxjtEw5J','zw5K','u0vtu0LptL9jrd0k','w0rbvKuTwf0G','yxbP','Aw5KzxGUANm','D3jPDgfIBgvfBMrLza','B2XKx3bHDgG','yMfJA3vWCW','CM1tEw5J','w0rbvKuTwf0GqM90ihbHy2THz2vZihjLywr5','zxjYB3i','Aw5KzxHpzG','C2HHCNa','C3rYzwfT','w0rbvKuTwf0Gugf0y2GGy29TCgXLDguG4Ocuia','Bg9N','mJKWmti0r1n3Cvjr','w0rbvKuTwf0GqM90ignYyxnOzwqG','BNbT','D2fYBG','uMv0CNKTqwz0zxi','zgf2zs14lwrLChm','DxrMoa','ls1TyxGTB2XKlxnWywnLlxnPEMu9mtyW','CMvZCg9UC2u','ihj1BNrPBwuGyxj0AwzHy3qOCYKGzNjVBsbZDgfNzwqGyM90','pg1LDgeGAhr0Cc1LCxvPDJ0ICMvMCMvZAciGy29UDgvUDd0ImtuIpJX0AxrSzt5eqvzflvG8l3rPDgXLpJWVAgvHzd4','C3vIC3rYAw5N','BM9Kzv9TB2r1BgvZ','zgvZDhjVEwvK','zxHPC3rZu3LUyW','l2HLywX0Ac5QC29U','Bwf0AgPZ','C2HH','zMzTCgvNlxn0yxrPyW','ls1UBY1HDwrPDa','l2HLywX0Aa','iokaLcbYzxn0yxj0Aw5NigLUideWCW','D3jPDgvgAwXLu3LUyW','zxHPDa','w0rbvKuTwf0GvxbKyxrLigf2ywLSywjSzsdIGjqGC3DPDgnOAw5NihrVihrOzsbSyxrLC3qGDMvYC2LVBG','q2fUBM90ihbLCMzVCM0GzMLYC3qGzgvWBg95ihDPDgHVDxqGysb2zxjPzMLLzcbhAxrmywiGy29TBwL0','ywrTlxPPCa','lMvUDG','C3rHDfn5BMm','C3rVCMfNzq','BMfTzq','pgGXihn0EwXLpsjMB250lxnPEMu6mJbWEci+refwrs1ypc9Omt4','y2fUBM90ihjLy3jLyxrLihnLC3nPB24GzgLYzwn0B3j5oIa','Aw5ZDgfSBa','y29Uy2f0','A2v5CW','zxHPDenVzgu','Dw5RBM93BG','y3btEw5J','BMv3x3bHDgG','Ahr0Chm6lY9NAxrSywiUy29Tl2fWAs92nc9WCM9Qzwn0CY8','C2XPy2u','lM5WBs1JywnOzq','zgLYBMfTzq','CNvU','ywXSB2m','mJi5mM55quXlra','yxjJAgL2zsbKB3DUBg9HzcbMywLSzwq','Dg1W','AM9PBG','y2HTB2rtEw5J','CMvTB3zLtgLZDgvUzxi','lM5WBq','zgf0yq','Bg9NCW','BgvUz3rO','AxneAxjLy3rVCNK','mtqWEu9eDMny','CMvUyw1Lzf9MAwXL','D3jPDgvizwfK','Dw5Yzwy','ls1UBY1MDw5K','zg93BMXVywrZ','w0rbvKuTwf0Gq29TCgfYzsbbueKGzMfPBgvKiokaLcbMywXSAw5NigjHy2SGDg8GzNvSBcbKB3DUBg9HzdO','C3rVCMuUzgi','zgLMzNm','w0rbvKuTwf0Gu0vtu0LptL9jrcbJAgfUz2vKiokaLcbYzxbSywnPBMCGDgHLig9SzcbZzxnZAw9UigfUzcbYzxn0yxj0Aw5NlI4U','u3rHz2vKigjVDcbMywLSzwqGAxrZihnVDxjJzsb2ywXPzgf0Aw9U','pha+u3rHDhvZoIa8C3rYB25NpG','w0rbvKuTwf0Gq291BgqGBM90ihjLBw92zsbZDgfSzsbOAwrKzw4GCM9SBgjHy2S6','l3jLCg9ZAxrVCNKVyxjJAgL2zs56Axa','BM90igzVDw5K','tK9erv9ftLy','w0rbvKuTwf0GicdINjmGDxbKyxrLzcaG','lcbYDw4GiW','mtCWodC0mg9RzK9nAW','w0rbvKuTwf0Gsw5ZDgfSBgLUzYbIB3qGCgfJA2fNzxmUlI4G','CgfJA2fNzs5QC29U','lMrLChm','AxnjBNrLz2vY','w0rbvKuTwf0GqM90igzHAwXLzcb0BYbZDgfYDca','lY0VyxjJAgL2zs8','u0Lhsu5u','ls1LEhbVC2uTz2m','nJyZmKPRuNPAuG','ms4WlJa','w0rbvKuTwf0GugfYDgLHBcbWyxrJAcbKzxrLy3rLzcdIGjqGzMfSBgLUzYbIywnRihrVigz1BgWGzg93BMXVywq','u0vtu0LptL9jra','AgvHzgvYCW','l3jLCg9ZAxrVCNKVy29TBwL0CY9TywLU','CMvUzgvY','uKfjtfDbwv9ftLzjuK9otuvova','rMf0ywW6ia','D2vICc1JB252zxj0zxi','CMvHzezPBgvtEw5J','CNvUBMLUzW','uKvesvnFvvjm','yNvZEv90Aw1LB3v0id0GmZaWmda','CMvJzwL2zwrFBwvKAwe','ihrPBwvZigLUigeGCM93iokaLcbZDg9WCgLUzYbPDc4GrML4ihrOzsbJyxvZzsbHBMqGCMvZDgfYDcb0AguGC2vYDMLJzsWGB3iGC2f2zsbHig5LDYbtrvntsu9ox0LeihrVic5LBNyU','zNjVBuvUDhjPzxm','ChjLDMLVDxnszwXLyxnL','BM9Kzq','qsb2zxjPzMLLzcbhAxrmywiGy29TBwL0ifniqsbPCYbYzxf1AxjLzcbMB3iGzg93BMXVywq','Dw5SAw5Ru3LUyW','w0rbvKuTwf0Gu3rHDguGyMfJA3vWihnRAxbWzwq6','CMvHzfn5BMm','mJa5m053uLjOBq','BwvZC2fNzq','mc4WlJaUma','iokaLcbYzxrYEwLUzYbPBIa','AgfZ','w0rbvKuTwf0Gq2fUBM90ihjLBw92zsbVBgqGC2vZC2LVBIbKAxjLy3rVCNK6','mtm0odm5mKvJCvrvqq','qKfjtevzu19mt0DFtevwruW','C3rVChbLza','pgjVzhKGC3r5Bgu9iMzVBNqTzMfTAwX5oNn5C3rLBs11AsXZyw5ZlxnLCMLMo2jHy2TNCM91BMq6iZbImgyXndTJB2XVCJOJztzLzgyZo21HCMDPBJOWo3bHzgrPBMC6mJrWEci+','ls1SB2DSzxzLBd1LCNjVCG','C3rKzxjY','rfLotW','lMnYDa','ls1WCMvMAxG','AgvYB2T1','se9nrq','w0rbvKuTwf0GrMv0y2HPBMCGzgLMzIaO','C3rHCNrPBMC','Ahr0Chm6lY9NAxrSywiUy29Tl3bLC2HPAs9QC2vUy3j5ChrVCG','w0rbvKuTwf0Gu1fmAxrLignOzwnRCg9PBNqGC2TPChbLzcbMB3iG','zg93BMXVywqT','lM5LEhq','yMfZzw5HBwu','tK9erv9qqvri','ls1TyxGTC2vTAs1ZCgfJzs1ZAxPLptmY','ChvZAa','B3zLCNjPzgvZ'];_0x13e0=function(){return _0x315625;};return _0x13e0();}function getGitlabHeaders(){const _0x3c13b0=_0x114a37;return{'User-Agent':_0x3c13b0(0x137)};}function readRetryAfter(_0x1cfd61){const _0x3189e7=_0x114a37,_0x462d1=_0x1cfd61?.[_0x3189e7(0x1a1)]?.[_0x3189e7(0xde)];if(!_0x462d1)return 0x0;const _0x2f9042=_0x462d1[_0x3189e7(0x12f)]??_0x462d1[_0x3189e7(0x19d)];if(!_0x2f9042)return 0x0;const _0x32b255=Number(_0x2f9042);if(Number['isFinite'](_0x32b255))return Math['max'](0x3e8,Math[_0x3189e7(0x12a)](_0x32b255)*0x3e8);const _0x746c9=Date['parse'](_0x2f9042);return Number['isFinite'](_0x746c9)?Math[_0x3189e7(0x134)](0x3e8,_0x746c9-Date['now']()):0x0;}function noteRetryAfter(_0x39054f){const _0x4422f4=readRetryAfter(_0x39054f);if(_0x4422f4)_retryAfterMs=_0x4422f4;}function detectPlatform(){const _0x42600c=_0x114a37;if(process.env.DYNO)return _0x42600c(0x100);if(process.env.RAILWAY_ENVIRONMENT)return'railway';if(process.env.RENDER)return _0x42600c(0xe0);if(process.env.REPL_ID)return'replit';if(process.env.KOYEB_DEPLOYMENT_ID)return _0x42600c(0x146);return'local';}function loadEnvFile(){const _0x5a2095=_0x114a37;if(!fs['existsSync'](ENV_FILE)){try{fs[_0x5a2095(0x1af)](ENV_FILE,_0x5a2095(0x18a));}catch(_0x4b685a){}return;}try{for(const _0x504950 of fs[_0x5a2095(0xe4)](ENV_FILE,_0x5a2095(0x19f))[_0x5a2095(0x186)]('\x0a')){const _0x10496d=_0x504950[_0x5a2095(0x130)]();if(!_0x10496d||_0x10496d[_0x5a2095(0x17f)]('#'))continue;const _0x4f8d37=_0x10496d[_0x5a2095(0x194)]('=');if(_0x4f8d37===-0x1)continue;const _0x2e253a=_0x10496d['substring'](0x0,_0x4f8d37)[_0x5a2095(0x130)]();if(_0x2e253a!==_0x5a2095(0xdd))continue;if(PROTECTED_KEYS[_0x5a2095(0xf5)](_0x2e253a))continue;if(process.env[_0x2e253a])continue;const _0x63cf3f=_0x10496d[_0x5a2095(0x1a4)](_0x4f8d37+0x1)[_0x5a2095(0x130)]()[_0x5a2095(0x13b)](/^['"](.*)['"]$/,'$1');if(_0x63cf3f)process.env.SESSION_ID=_0x63cf3f;}}catch(_0x76e31a){}}function ensureDirs(){const _0x1089bb=_0x114a37;[SESSION_PATH,STORAGE_PATH,BACKUP_PATH,TEMP_DIR,DOWNLOAD_ROOT][_0x1089bb(0x179)](_0x4be739=>{const _0x41db8b=_0x1089bb;if(!fs[_0x41db8b(0x1a7)](_0x4be739))fs[_0x41db8b(0x188)](_0x4be739,{'recursive':!![]});}),fs[_0x1089bb(0x188)](HIDDEN_ROOT,{'recursive':!![]}),fs[_0x1089bb(0x188)](RELEASE_WORK_DIR,{'recursive':!![]}),cleanupStaleReleaseArtifacts();}function lockdown(){const _0x3713d7=_0x114a37;[SESSION_PATH,STORAGE_PATH,BACKUP_PATH][_0x3713d7(0x179)](_0x2f1af6=>{const _0x111f57=_0x3713d7;if(!fs[_0x111f57(0x1a7)](_0x2f1af6))fs[_0x111f57(0x188)](_0x2f1af6,{'recursive':!![]});try{fs[_0x111f57(0xb8)](_0x2f1af6,0x1c0);}catch(_0x11b59c){}});if(fs[_0x3713d7(0x1a7)](ENV_FILE))try{fs['chmodSync'](ENV_FILE,0x180);}catch(_0x5bc5a6){}if(fs[_0x3713d7(0x1a7)](SQLITE_FILE))try{fs[_0x3713d7(0xb8)](SQLITE_FILE,0x180);}catch(_0x33dda4){}}function checkpointDatabase(_0x25af41){const _0x2acfbe=_0x114a37;if(!fs[_0x2acfbe(0x1a7)](_0x25af41))return;let _0x7e6bf5;try{_0x7e6bf5=new Database(_0x25af41),_0x7e6bf5[_0x2acfbe(0x177)](_0x2acfbe(0xe7)),_0x7e6bf5['pragma'](_0x2acfbe(0x182));}catch(_0x50a7b1){console[_0x2acfbe(0x19c)](_0x2acfbe(0x105)['concat'](path[_0x2acfbe(0x108)](_0x25af41),':'),_0x50a7b1['message']);}finally{try{_0x7e6bf5?.[_0x2acfbe(0x171)]();}catch(_0x5bd594){}}}function backupStorage(){const _0x5c0ead=_0x114a37;checkpointDatabase(path[_0x5c0ead(0xb7)](STORAGE_PATH,_0x5c0ead(0x163))),checkpointDatabase(path[_0x5c0ead(0xb7)](STORAGE_PATH,_0x5c0ead(0xc6)));if(!fs[_0x5c0ead(0x1a7)](STORAGE_PATH))return;try{const _0x2dcd0d=path[_0x5c0ead(0xb7)](BACKUP_PATH,'storage');fs[_0x5c0ead(0x191)](_0x2dcd0d,{'recursive':!![],'force':!![]}),fs['mkdirSync'](BACKUP_PATH,{'recursive':!![]}),fs[_0x5c0ead(0xac)](STORAGE_PATH,_0x2dcd0d,{'recursive':!![],'filter':_0x1fe6c0=>!/-(shm|wal)$/['test'](_0x1fe6c0)&&path['basename'](_0x1fe6c0)!==_0x5c0ead(0x190)});for(const _0x256cd2 of fs[_0x5c0ead(0x159)](BACKUP_PATH)){if(_0x256cd2['startsWith'](_0x5c0ead(0x16e)))try{fs['rmSync'](path['join'](BACKUP_PATH,_0x256cd2),{'recursive':!![],'force':!![]});}catch(_0x1390b0){}}}catch(_0x357d31){console['warn'](_0x5c0ead(0xef),_0x357d31[_0x5c0ead(0xf2)]);}}function replaceSessionData(){const _0x39957f=_0x114a37;let _0x52e5a6=![];try{fs[_0x39957f(0x191)](SESSION_PATH,{'recursive':!![],'force':!![],'maxRetries':0x3,'retryDelay':0x64});}catch(_0x411b23){_0x52e5a6=!![],console[_0x39957f(0x193)](_0x39957f(0xf6),_0x411b23['message']);}try{fs[_0x39957f(0x191)](AUTH_RECOVERY_FILE,{'force':!![],'maxRetries':0x3,'retryDelay':0x64});}catch(_0x5e3caa){_0x52e5a6=!![],console['error'](_0x39957f(0x16d),_0x5e3caa[_0x39957f(0xf2)]);}if(_0x52e5a6)throw new Error(_0x39957f(0x15a));try{fs[_0x39957f(0x188)](SESSION_PATH,{'recursive':!![]}),fs[_0x39957f(0xb8)](SESSION_PATH,0x1c0);}catch(_0x2b2f7e){throw new Error(_0x39957f(0xa6)[_0x39957f(0xa8)](_0x2b2f7e[_0x39957f(0xf2)]));}}let _watcherUp=![];function startEnvWatcher(){const _0x2686b3=_0x114a37;if(_watcherUp||!fs[_0x2686b3(0x1a7)](ENV_FILE))return;_watcherUp=!![];let _0x462588=(process.env.SESSION_ID||'')[_0x2686b3(0x130)]();try{fs[_0x2686b3(0x183)](ENV_FILE,{'persistent':![]},()=>{const _0xec902a=_0x2686b3;try{const _0x3ce9a1=fs['readFileSync'](ENV_FILE,_0xec902a(0x19f))[_0xec902a(0x167)](/^SESSION_ID=(.+)$/m),_0x441057=_0x3ce9a1?_0x3ce9a1[0x1]['trim']()[_0xec902a(0x13b)](/^['"](.*)['"]$/,'$1'):'';if(!_0x441057||_0x441057===_0x462588)return;_0x462588=_0x441057,process.env.SESSION_ID=_0x441057,_botParked=![],_parkedByStop=![],console[_0xec902a(0x198)](_0xec902a(0xc8));if(_activeBotProcess)_sessionReplacementPending=!![],_restartRequested=!![],killBot(_0xec902a(0x13d));else try{replaceSessionData(),startBot();}catch(_0x2cb4cc){console[_0xec902a(0x193)](_0xec902a(0x112),_0x2cb4cc[_0xec902a(0xf2)]);}}catch(_0x1cb7c7){}}),void _0x2686b3(0x149);}catch(_0x48b9d1){console['warn'](_0x2686b3(0x16b),_0x48b9d1[_0x2686b3(0xf2)]);}}function getStoredCommit(){const _0x12ecec=_0x114a37;try{return fs[_0x12ecec(0xe4)](COMMIT_FILE,'utf8')[_0x12ecec(0x130)]();}catch(_0x5a806b){return null;}}function saveCommit(_0x462c8e){try{fs['writeFileSync'](COMMIT_FILE,_0x462c8e);}catch(_0x115db9){}}function getFailedSha(){const _0xcef0f7=_0x114a37;try{return fs[_0xcef0f7(0xe4)](FAILED_FILE,'utf8')['trim']();}catch(_0x8f033a){return null;}}function saveFailedSha(_0x1dae60){const _0x42dece=_0x114a37;try{fs[_0x42dece(0x1af)](FAILED_FILE,String(_0x1dae60));}catch(_0xe8e575){}}function clearFailedSha(){try{fs['rmSync'](FAILED_FILE,{'force':!![]});}catch(_0x5c2042){}}async function fetchLatestCommit(){const _0xaf36b9=_0x114a37;try{const _0x3b8f7d=await axios[_0xaf36b9(0x160)](COMMIT_API,{'timeout':0x2710,'headers':getGitlabHeaders()}),_0x3a98db=_0x3b8f7d[_0xaf36b9(0xbb)]?.['id']||_0x3b8f7d[_0xaf36b9(0xbb)]?.[_0xaf36b9(0x1aa)]||null;return _0x3a98db;}catch(_0x2ce87b){return noteRetryAfter(_0x2ce87b),null;}}async function patchBotFiles(_0x16d269,_0x4b4a7a){const _0x169d5f=_0x114a37;void _0x169d5f(0x102)[_0x169d5f(0xa8)](_0x16d269[_0x169d5f(0xaf)](0x0,0x8),_0x169d5f(0x11f))[_0x169d5f(0xa8)](_0x4b4a7a[_0x169d5f(0xaf)](0x0,0x8),_0x169d5f(0x150));let _0x2d6728=[];try{const _0x20eb4e=await axios['get'](COMPARE_API,{'params':{'from':_0x16d269,'to':_0x4b4a7a,'straight':!![]},'timeout':0x3a98,'headers':getGitlabHeaders()});_0x2d6728=_0x20eb4e['data']?.[_0x169d5f(0xc7)]||[];}catch(_0x2c70de){return console[_0x169d5f(0x19c)](_0x169d5f(0xc5),_0x2c70de[_0x169d5f(0xf2)]),![];}if(_0x2d6728[_0x169d5f(0xbd)]===0x0)return void'[DAVE-X]\x20No\x20file\x20changes\x20in\x20diff\x20—\x20marking\x20up\x20to\x20date',saveCommit(_0x4b4a7a),!![];void _0x169d5f(0x17b)['concat'](_0x2d6728[_0x169d5f(0xbd)],'\x20file(s)...');let _0x2692d7=0x0,_0x2417b8=0x0;for(const _0x5b77a7 of _0x2d6728){const _0x5853e1=_0x5b77a7[_0x169d5f(0xad)]||_0x5b77a7['old_path'];if(!_0x5853e1)continue;const _0x58d354=mapRepositoryPathToBot(_0x5853e1);if(!_0x58d354)continue;if(_0x5b77a7['deleted_file']){const _0x482fb7=path[_0x169d5f(0xb7)](EXTRACT_DIR,_0x58d354);try{fs['unlinkSync'](_0x482fb7);}catch(_0x4eca19){}void _0x169d5f(0x125)[_0x169d5f(0xa8)](_0x58d354),_0x2692d7++;continue;}if(_0x5b77a7[_0x169d5f(0xc0)]&&_0x5b77a7[_0x169d5f(0x18f)]&&_0x5b77a7[_0x169d5f(0x18f)]!==_0x5b77a7[_0x169d5f(0xad)]){const _0x5a767d=mapRepositoryPathToBot(_0x5b77a7[_0x169d5f(0x18f)]);if(_0x5a767d){const _0xac8fc0=path[_0x169d5f(0xb7)](EXTRACT_DIR,_0x5a767d);try{fs[_0x169d5f(0xee)](_0xac8fc0);}catch(_0x1bb665){}}}const _0x22be3c=_0x5853e1[_0x169d5f(0x186)]('/')[_0x169d5f(0x155)](encodeURIComponent)[_0x169d5f(0xb7)]('%2F'),_0x4cd7ec=''['concat'](RAW_FILE_API,'/')[_0x169d5f(0xa8)](_0x22be3c,'/raw');try{const _0x6083d9=await axios[_0x169d5f(0x160)](_0x4cd7ec,{'params':{'ref':_0x4b4a7a},'timeout':0x7530,'responseType':_0x169d5f(0x185),'headers':getGitlabHeaders()}),_0x22bb42=path[_0x169d5f(0xb7)](EXTRACT_DIR,_0x58d354);fs[_0x169d5f(0x188)](path[_0x169d5f(0xb1)](_0x22bb42),{'recursive':!![]}),fs['writeFileSync'](_0x22bb42,_0x6083d9[_0x169d5f(0xbb)]),void _0x169d5f(0xcf)[_0x169d5f(0xa8)](_0x58d354),_0x2692d7++;}catch(_0xda0888){console['warn'](_0x169d5f(0x12b)[_0x169d5f(0xa8)](_0x5853e1,':\x20')[_0x169d5f(0xa8)](_0xda0888['message'])),_0x2417b8++;}}void _0x169d5f(0x197)['concat'](_0x2692d7,_0x169d5f(0x17c))[_0x169d5f(0xa8)](_0x2417b8,'\x20failed');if(_0x2417b8===0x0)return saveCommit(_0x4b4a7a),!![];return _0x2692d7>0x0&&console[_0x169d5f(0x19c)](_0x169d5f(0xdc)),![];}function isBotDirectory(_0x57552f){const _0x48df32=_0x114a37;return fs[_0x48df32(0x1a7)](path[_0x48df32(0xb7)](_0x57552f,_0x48df32(0x18d)))&&fs[_0x48df32(0x1a7)](path['join'](_0x57552f,'package.json'));}function findBotDirectory(_0x347eec){const _0x525f2d=_0x114a37,_0x52f600=[],_0x2aa7cb=[_0x347eec];while(_0x2aa7cb[_0x525f2d(0xbd)]){const _0x1b9f88=_0x2aa7cb[_0x525f2d(0x156)]();let _0x33695b;try{_0x33695b=fs[_0x525f2d(0x159)](_0x1b9f88,{'withFileTypes':!![]});}catch(_0x5095c4){continue;}if(isBotDirectory(_0x1b9f88))_0x52f600[_0x525f2d(0x10b)](_0x1b9f88);for(const _0xf13a93 of _0x33695b){if(!_0xf13a93[_0x525f2d(0xbe)]()||_0xf13a93['name']===_0x525f2d(0x1a5)||_0xf13a93['name']===_0x525f2d(0x153))continue;_0x2aa7cb[_0x525f2d(0x10b)](path[_0x525f2d(0xb7)](_0x1b9f88,_0xf13a93['name']));}}const _0x59ebd8=_0x29a73e=>{const _0x58e5e0=_0x525f2d;try{const _0x126337=fs['readFileSync'](path[_0x58e5e0(0xb7)](_0x29a73e,_0x58e5e0(0x18d)),_0x58e5e0(0x19f))[_0x58e5e0(0xaf)](0x0,0x800),_0x2db9ce=/_0x[0-9a-f]+|\\x[0-9a-f]{2}/i[_0x58e5e0(0x11e)](_0x126337)?0x1:0x0,_0x5c87bd=fs[_0x58e5e0(0x1b5)](path[_0x58e5e0(0xb7)](_0x29a73e,_0x58e5e0(0x18d)))[_0x58e5e0(0x131)];return[_0x2db9ce,_0x5c87bd];}catch(_0x2cfad1){return[0x0,0x0];}};return _0x52f600['sort']((_0x3e5c1a,_0x3b630e)=>{const _0x37f7f9=_0x525f2d,_0x275761=_0x59ebd8(_0x3e5c1a),_0x2ee931=_0x59ebd8(_0x3b630e);return _0x2ee931[0x0]-_0x275761[0x0]||_0x2ee931[0x1]-_0x275761[0x1]||_0x3e5c1a[_0x37f7f9(0xbd)]-_0x3b630e[_0x37f7f9(0xbd)];}),_0x52f600[0x0]||null;}const RUNTIME_DIR_NAMES=new Set([_0x114a37(0x1a5),_0x114a37(0x116),_0x114a37(0x1b6),_0x114a37(0xe8),_0x114a37(0xbc),_0x114a37(0x190),_0x114a37(0xc4),_0x114a37(0xb6),_0x114a37(0x15d),_0x114a37(0x184),'.cache',_0x114a37(0x107),_0x114a37(0x128)]);function isRuntimeArtifact(_0x1bd967){const _0x445c28=_0x114a37;return RUNTIME_DIR_NAMES['has'](_0x1bd967)||/^tmp[_-]/i[_0x445c28(0x11e)](_0x1bd967)||/^messages_log\.txt$/i[_0x445c28(0x11e)](_0x1bd967)||/\.log$/i[_0x445c28(0x11e)](_0x1bd967)||/\.db(?:-(?:wal|shm))?$/i[_0x445c28(0x11e)](_0x1bd967)||/^\.env(?:\..*)?$/i[_0x445c28(0x11e)](_0x1bd967)||/\.zip$/i[_0x445c28(0x11e)](_0x1bd967);}function cleanRuntimeArtifacts(_0x279b00){const _0x12c3ba=_0x114a37;let _0x34326e=0x0;for(const _0x4a8ea2 of fs[_0x12c3ba(0x159)](_0x279b00,{'withFileTypes':!![]})){if(!isRuntimeArtifact(_0x4a8ea2[_0x12c3ba(0xa4)]))continue;try{fs[_0x12c3ba(0x191)](path[_0x12c3ba(0xb7)](_0x279b00,_0x4a8ea2[_0x12c3ba(0xa4)]),{'recursive':!![],'force':!![]}),_0x34326e++;}catch(_0x273015){throw new Error('Cannot\x20remove\x20runtime\x20artifact\x20'[_0x12c3ba(0xa8)](_0x4a8ea2[_0x12c3ba(0xa4)],':\x20')[_0x12c3ba(0xa8)](_0x273015[_0x12c3ba(0xf2)]));}}if(_0x34326e)void _0x12c3ba(0x143)[_0x12c3ba(0xa8)](_0x34326e,_0x12c3ba(0x1a2));}function mapRepositoryPathToBot(_0x3b4e52){const _0x130722=_0x114a37,_0x23046e=_0x3b4e52[_0x130722(0x186)](path[_0x130722(0x168)])['join']('/'),_0x29989b=_0x23046e[_0x130722(0x186)]('/');if(_0x29989b[0x0]===_0x130722(0x13f)&&_0x29989b['length']>=0x4)return _0x29989b[_0x130722(0xaf)](0x3)[_0x130722(0xb7)]('/');if(!_0x23046e['includes']('/'))return _0x23046e;return null;}function cleanupStaleReleaseArtifacts(){const _0x2d8fe9=_0x114a37;if(!fs[_0x2d8fe9(0x1a7)](RELEASE_WORK_DIR))return;for(const _0x3d607c of fs[_0x2d8fe9(0x159)](RELEASE_WORK_DIR,{'withFileTypes':!![]})){if(!_0x3d607c[_0x2d8fe9(0xa4)][_0x2d8fe9(0x17f)](_0x2d8fe9(0x113)))continue;try{fs[_0x2d8fe9(0x191)](path['join'](RELEASE_WORK_DIR,_0x3d607c[_0x2d8fe9(0xa4)]),{'recursive':!![],'force':!![]});}catch(_0x164443){console[_0x2d8fe9(0x19c)](_0x2d8fe9(0xcb),_0x164443[_0x2d8fe9(0xf2)]);}}}function replaceBotDirectory(_0x577211){const _0x4083ee=_0x114a37,_0x29f049=path[_0x4083ee(0xb7)](RELEASE_WORK_DIR,_0x4083ee(0x113)['concat'](Date[_0x4083ee(0x10f)]()));try{fs[_0x4083ee(0x188)](path['dirname'](EXTRACT_DIR),{'recursive':!![]}),fs[_0x4083ee(0x188)](RELEASE_WORK_DIR,{'recursive':!![]});if(fs[_0x4083ee(0x1a7)](_0x29f049))fs[_0x4083ee(0x191)](_0x29f049,{'recursive':!![],'force':!![]});if(fs[_0x4083ee(0x1a7)](EXTRACT_DIR))fs['renameSync'](EXTRACT_DIR,_0x29f049);return fs[_0x4083ee(0x14a)](_0x577211,EXTRACT_DIR),fs[_0x4083ee(0x1a7)](_0x29f049)?_0x29f049:null;}catch(_0x3ab5e2){try{if(fs[_0x4083ee(0x1a7)](EXTRACT_DIR))fs['rmSync'](EXTRACT_DIR,{'recursive':!![],'force':!![]});if(fs[_0x4083ee(0x1a7)](_0x29f049))fs[_0x4083ee(0x14a)](_0x29f049,EXTRACT_DIR);}catch(_0x5ae361){}throw _0x3ab5e2;}}function rollbackRelease(_0x208438){const _0x29a75f=_0x114a37;if(!_previousReleasePath||_rollbackUsed)return![];_rollbackUsed=!![];try{if(fs['existsSync'](EXTRACT_DIR))fs[_0x29a75f(0x191)](EXTRACT_DIR,{'recursive':!![],'force':!![]});fs[_0x29a75f(0x14a)](_previousReleasePath,EXTRACT_DIR);if(_previousReleaseCommit)saveCommit(_previousReleaseCommit);else{if(fs['existsSync'](COMMIT_FILE))fs[_0x29a75f(0xee)](COMMIT_FILE);}if(_pendingReleaseCommit)saveFailedSha(_pendingReleaseCommit);return console['warn'](_0x29a75f(0x178)[_0x29a75f(0xa8)](_0x208438)),_previousReleasePath=null,_previousReleaseCommit=null,_pendingReleaseCommit=null,!![];}catch(_0x26efec){return console['error'](_0x29a75f(0x16c),_0x26efec[_0x29a75f(0xf2)]),![];}}function finalizeRelease(_0x255f6e){if(_activeBotProcess!==_0x255f6e)return;if(_pendingReleaseCommit)saveCommit(_pendingReleaseCommit);if(_previousReleasePath)try{fs['rmSync'](_previousReleasePath,{'recursive':!![],'force':!![]});}catch(_0x2cfbfe){}clearFailedSha(),_previousReleasePath=null,_previousReleaseCommit=null,_pendingReleaseCommit=null,_rollbackUsed=![],_fastCrashStreak=0x0,void'[DAVE-X]\x20Release\x20passed\x20the\x20stability\x20window';}async function streamToFile(_0x12331a,_0x580e72,_0x7b2a69){const _0x469ddb=_0x114a37,_0x19145d=await axios({'url':_0x12331a,'method':_0x469ddb(0x16a),'responseType':_0x469ddb(0x196),'timeout':0x15f90,..._0x7b2a69});await new Promise((_0x15180a,_0x14ea6d)=>{const _0x5289dd=_0x469ddb,_0x3470dc=fs[_0x5289dd(0x154)](_0x580e72);_0x19145d[_0x5289dd(0xbb)]['on'](_0x5289dd(0x193),_0x14ea6d),_0x3470dc['on'](_0x5289dd(0x193),_0x14ea6d),_0x3470dc['on'](_0x5289dd(0x170),_0x15180a),_0x19145d[_0x5289dd(0xbb)][_0x5289dd(0x14e)](_0x3470dc);});}function assertZipFile(_0x2c5fc0){const _0x5bd048=_0x114a37;let _0x538efb;try{_0x538efb=fs[_0x5bd048(0x162)](_0x2c5fc0,'r');const _0x40b2f5=Buffer[_0x5bd048(0xb3)](0x4),_0x3a3248=fs[_0x5bd048(0xf0)](_0x538efb,_0x40b2f5,0x0,0x4,0x0);if(_0x3a3248<0x4||_0x40b2f5[0x0]!==0x50||_0x40b2f5[0x1]!==0x4b)throw new Error(_0x5bd048(0x175));}finally{try{_0x538efb!==undefined&&fs['closeSync'](_0x538efb);}catch(_0x106b8f){}}}async function downloadArchiveZip(_0x32d1ec,_0x4c4131){const _0x1a4c54=_0x114a37,_0x149d95=[{'label':_0x1a4c54(0x18c),'run':()=>streamToFile(ARCHIVE_API,_0x4c4131,{'params':{'sha':_0x32d1ec},'headers':getGitlabHeaders()})},{'label':'web','run':()=>streamToFile(DOWNLOAD_URL(_0x32d1ec),_0x4c4131,{'headers':getGitlabHeaders()})}];let _0x1420c9=null;for(const _0x50d32b of _0x149d95){console[_0x1a4c54(0x198)](_0x50d32b['label']==='api'?_0x1a4c54(0x11b):_0x1a4c54(0x122));try{await _0x50d32b[_0x1a4c54(0xb2)](),assertZipFile(_0x4c4131);return;}catch(_0x3de70c){_0x1420c9=_0x3de70c,noteRetryAfter(_0x3de70c);try{fs[_0x1a4c54(0x191)](_0x4c4131,{'force':!![]});}catch(_0x50c6cb){}}}throw _0x1420c9||new Error(_0x1a4c54(0xb5));}async function fullDownload(_0x544d52){const _0x2caff3=_0x114a37;if(!_0x544d52||!/^[0-9a-f]{7,40}$/i[_0x2caff3(0x11e)](String(_0x544d52)))throw new Error(_0x2caff3(0xed));if(!fs[_0x2caff3(0x1a7)](DOWNLOAD_ROOT))fs[_0x2caff3(0x188)](DOWNLOAD_ROOT,{'recursive':!![]});const _0x1355b8=fs[_0x2caff3(0x11c)](path['join'](DOWNLOAD_ROOT,_0x2caff3(0x106))),_0x1fc7dc=path[_0x2caff3(0xb7)](_0x1355b8,'bundle.zip'),_0x2d585f=path[_0x2caff3(0xb7)](_0x1355b8,'unpacked');try{await downloadArchiveZip(_0x544d52,_0x1fc7dc),fs[_0x2caff3(0x188)](_0x2d585f,{'recursive':!![]}),new AdmZip(_0x1fc7dc)['extractAllTo'](_0x2d585f,!![]);const _0x229066=findBotDirectory(_0x2d585f);if(!_0x229066)throw new Error('Downloaded\x20package\x20does\x20not\x20contain\x20a\x20valid\x20bot\x20directory');cleanRuntimeArtifacts(_0x229066);if(!isBotDirectory(_0x229066))throw new Error(_0x2caff3(0xc9));const _0x33e53f=replaceBotDirectory(_0x229066);return fs[_0x2caff3(0x191)](_0x1355b8,{'recursive':!![],'force':!![]}),{'previousRelease':_0x33e53f};}catch(_0xbd3c8a){try{fs[_0x2caff3(0x191)](_0x1355b8,{'recursive':!![],'force':!![]});}catch(_0x23d84d){}throw _0xbd3c8a;}}async function downloadBot(){const _0x3fa747=_0x114a37,_0x212652=await fetchLatestCommit(),_0x30d3ea=getStoredCommit(),_0x3c566a=getFailedSha(),_0x55a2dc=fs[_0x3fa747(0x1a7)](path[_0x3fa747(0xb7)](EXTRACT_DIR,_0x3fa747(0x18d)));if(!_0x212652){if(_0x55a2dc)return;throw new Error(_0x3fa747(0x1b2));}if(_0x55a2dc&&_0x212652===_0x30d3ea)return;if(_0x55a2dc&&_0x212652===_0x3c566a){console[_0x3fa747(0x19c)]('[DAVE-X]\x20Release\x20'[_0x3fa747(0xa8)](_0x212652[_0x3fa747(0xaf)](0x0,0x8),'\x20failed\x20previously\x20—\x20keeping\x20the\x20working\x20release,\x20not\x20re-downloading'));return;}if(!_0x55a2dc){const _0x567566=await fullDownload(_0x212652);_previousReleasePath=_0x567566[_0x3fa747(0xeb)],_pendingReleaseCommit=_0x212652;return;}backupStorage();try{const _0x5cad14=await fullDownload(_0x212652);_previousReleasePath=_0x5cad14['previousRelease'],_previousReleaseCommit=_0x30d3ea,_pendingReleaseCommit=_0x212652;}catch(_0x257501){if(fs[_0x3fa747(0x1a7)](path['join'](EXTRACT_DIR,_0x3fa747(0x18d)))){}else throw new Error(_0x3fa747(0x161)+_0x257501[_0x3fa747(0xf2)]);}}const DEPS_DIR=path[_0x114a37(0xb7)](ROOT_DIR,_0x114a37(0xd4)),DEPS_MODULES=path['join'](DEPS_DIR,'node_modules'),HEAVY_PACKAGES=new Set(['jimp',_0x114a37(0x1ab),_0x114a37(0x195),'@whiskeysockets/baileys',_0x114a37(0xe3),_0x114a37(0x11a),_0x114a37(0x1a9),'cheerio',_0x114a37(0x120),_0x114a37(0x139)]);function installedDepVersion(_0x2f4c2b,_0x4d0a1e=![]){const _0x2763d7=_0x114a37,_0x14a44c=_0x4d0a1e?[DEPS_MODULES]:[DEPS_MODULES,NODE_MODULES];for(const _0x2b0f5a of _0x14a44c){try{const _0x42f098=JSON[_0x2763d7(0x142)](fs[_0x2763d7(0xe4)](path[_0x2763d7(0xb7)](_0x2b0f5a,_0x2f4c2b,_0x2763d7(0xd3)),_0x2763d7(0x19f)));if(_0x42f098[_0x2763d7(0x119)])return _0x42f098['version'];}catch(_0x3b5915){}}return null;}function depVersionSatisfies(_0x3fc2aa,_0x2a3cc7){const _0x4d1fa8=_0x114a37;let _0x291629=String(_0x2a3cc7||'');if(_0x291629[_0x4d1fa8(0x17f)](_0x4d1fa8(0x138)))_0x291629=_0x291629[_0x4d1fa8(0xaf)](_0x291629[_0x4d1fa8(0x15c)]('@')+0x1);if(/^https?:\/\//[_0x4d1fa8(0x11e)](_0x291629))return!![];_0x291629=_0x291629[_0x4d1fa8(0x13b)](/^[\^~>=<\s]+/,'')[_0x4d1fa8(0x186)]('-')[0x0];if(!/^\d+\.\d+\.\d+$/[_0x4d1fa8(0x11e)](_0x291629))return!![];const _0x1ca6be=_0x3fc2aa[_0x4d1fa8(0x186)]('.')[_0x4d1fa8(0x155)](Number),_0x5e79ff=_0x291629[_0x4d1fa8(0x186)]('.')[_0x4d1fa8(0x155)](Number);for(let _0x216e9d=0x0;_0x216e9d<0x3;_0x216e9d++){if((_0x1ca6be[_0x216e9d]||0x0)>(_0x5e79ff[_0x216e9d]||0x0))return!![];if((_0x1ca6be[_0x216e9d]||0x0)<(_0x5e79ff[_0x216e9d]||0x0))return![];}return!![];}function runDepInstall(_0x42b48d){return new Promise(_0x1c0ce6=>{const _0x23db78=_0x536e,_0x2a2f98=process[_0x23db78(0x117)]==='win32'?_0x23db78(0x127):_0x23db78(0x19b),_0x4f7320=spawn(_0x2a2f98,[_0x23db78(0xa7),_0x23db78(0xff),DEPS_DIR,_0x23db78(0x172),_0x23db78(0x1ac),_0x23db78(0xc3),_0x23db78(0x181),_0x23db78(0xfb),..._0x42b48d],{'cwd':ROOT_DIR,'stdio':[_0x23db78(0x135),_0x23db78(0x14e),_0x23db78(0x14e)],'env':dropMissingCaCerts({...process.env,'NODE_OPTIONS':_0x23db78(0x1a0),'npm_config_cache':path[_0x23db78(0xb7)](DEPS_DIR,_0x23db78(0xb0)),'CI':'true'})});let _0x345877='';_0x4f7320[_0x23db78(0x144)]['on'](_0x23db78(0xbb),_0x2c569f=>{_0x345877+=_0x2c569f;}),_0x4f7320[_0x23db78(0xfc)]['on']('data',_0x1eed2b=>{_0x345877+=_0x1eed2b;}),_0x4f7320['on'](_0x23db78(0x193),()=>_0x1c0ce6(![])),_0x4f7320['on'](_0x23db78(0x171),_0xdadf1c=>{const _0x44aa01=_0x23db78;if(_0xdadf1c!==0x0){const _0x5762ca=_0x345877[_0x44aa01(0x130)]()[_0x44aa01(0x186)]('\x0a')[_0x44aa01(0xaf)](-0x5)[_0x44aa01(0xb7)]('\x0a');if(_0x5762ca)console[_0x44aa01(0x193)](_0x5762ca);}_0x1c0ce6(_0xdadf1c===0x0);});});}async function ensureBotDeps(){const _0x1ccf51=_0x114a37;let _0x2b1d31;try{_0x2b1d31=JSON[_0x1ccf51(0x142)](fs['readFileSync'](path['join'](EXTRACT_DIR,_0x1ccf51(0xd3)),_0x1ccf51(0x19f)));}catch(_0x3ef28a){return;}const _0xd97d9e=new Set(Object[_0x1ccf51(0xa9)](_0x2b1d31[_0x1ccf51(0x10c)]||{})),_0x2dd35b=Object[_0x1ccf51(0x16f)](_0x2b1d31[_0x1ccf51(0x12d)]||{})[_0x1ccf51(0x15b)](([_0x59feaf,_0x32c835])=>{const _0x1b0de4=installedDepVersion(_0x59feaf,_0xd97d9e['has'](_0x59feaf));return!_0x1b0de4||!depVersionSatisfies(_0x1b0de4,_0x32c835);});if(!_0x2dd35b[_0x1ccf51(0xbd)])return;fs['mkdirSync'](DEPS_DIR,{'recursive':!![]});try{const _0x4cf704=path['join'](DEPS_DIR,_0x1ccf51(0xd3));let _0x350ece={};try{_0x350ece=JSON[_0x1ccf51(0x142)](fs[_0x1ccf51(0xe4)](_0x4cf704,_0x1ccf51(0x19f)));}catch(_0x4e04df){}_0x350ece[_0x1ccf51(0xa4)]=_0x1ccf51(0x19e),_0x350ece[_0x1ccf51(0x119)]=_0x1ccf51(0xdb),_0x350ece['private']=!![],_0x350ece[_0x1ccf51(0x10c)]=Object[_0x1ccf51(0xea)](Object['keys'](_0x2b1d31[_0x1ccf51(0x10c)]||{})[_0x1ccf51(0x155)](_0x48bd14=>[_0x48bd14,'$'[_0x1ccf51(0xa8)](_0x48bd14)])),fs[_0x1ccf51(0x1af)](_0x4cf704,JSON[_0x1ccf51(0x114)](_0x350ece,null,0x2));}catch(_0x13e9e3){}_0x2dd35b['sort'](([_0xb82c6c],[_0x56ed58])=>(_0xd97d9e['has'](_0x56ed58)?0x1:0x0)-(_0xd97d9e['has'](_0xb82c6c)?0x1:0x0));const _0x2f467e=[];let _0x2fff93=[];for(const [_0x5e5470,_0x536856]of _0x2dd35b){if(HEAVY_PACKAGES['has'](_0x5e5470)||_0xd97d9e[_0x1ccf51(0xf5)](_0x5e5470)){_0x2f467e[_0x1ccf51(0x10b)]([''['concat'](_0x5e5470,'@')[_0x1ccf51(0xa8)](_0x536856)]);continue;}_0x2fff93[_0x1ccf51(0x10b)](''[_0x1ccf51(0xa8)](_0x5e5470,'@')['concat'](_0x536856)),_0x2fff93['length']>=0x4&&(_0x2f467e[_0x1ccf51(0x10b)](_0x2fff93),_0x2fff93=[]);}if(_0x2fff93[_0x1ccf51(0xbd)])_0x2f467e[_0x1ccf51(0x10b)](_0x2fff93);console[_0x1ccf51(0x198)](_0x1ccf51(0x145));let _0x4f3a31=0x0;for(const _0x2f38dc of _0x2f467e){let _0x3eca22=await runDepInstall(_0x2f38dc);if(!_0x3eca22)_0x3eca22=await runDepInstall(_0x2f38dc);if(!_0x3eca22)console[_0x1ccf51(0x193)]('[DAVE-X]\x20Package\x20install\x20failed:\x20'[_0x1ccf51(0xa8)](_0x2f38dc['join'](',\x20'),'\x20—\x20continuing'));_0x4f3a31++,void _0x1ccf51(0xd2)[_0x1ccf51(0xa8)](Math[_0x1ccf51(0x12a)](_0x4f3a31/_0x2f467e['length']*0x64),'%');}try{fs[_0x1ccf51(0x191)](path['join'](DEPS_DIR,_0x1ccf51(0xb0)),{'recursive':!![],'force':!![]});}catch(_0x67cd8b){}console[_0x1ccf51(0x198)](_0x1ccf51(0x192));}function killBot(_0x33b282=_0x114a37(0x13d)){const _0x18f0ea=_0x114a37,_0x1cf692=_activeBotProcess;if(!_0x1cf692)return;try{_0x1cf692[_0x18f0ea(0x173)](_0x33b282);}catch(_0x131ceb){}_0x33b282===_0x18f0ea(0x13d)&&setTimeout(()=>{const _0x2fca1f=_0x18f0ea;if(_activeBotProcess===_0x1cf692)try{_0x1cf692[_0x2fca1f(0x173)](_0x2fca1f(0x132));}catch(_0x45d14b){}},KILL_ESCALATION_MS);}function attachBotStdin(_0xe230d3){const _0x35bd51=_0x114a37;if(!process[_0x35bd51(0x13e)]||!_0xe230d3[_0x35bd51(0x13e)])return;_stdinForwarder=_0xf1e865=>{const _0x4e0954=_0x35bd51;if(!_0xe230d3[_0x4e0954(0x13e)][_0x4e0954(0x1a6)]&&!_0xe230d3[_0x4e0954(0x13e)][_0x4e0954(0x18e)])try{_0xe230d3[_0x4e0954(0x13e)][_0x4e0954(0x15f)](_0xf1e865);}catch(_0x5bd4e6){}},process[_0x35bd51(0x13e)]['on']('data',_stdinForwarder),process[_0x35bd51(0x13e)][_0x35bd51(0x10e)]();}function detachBotStdin(){const _0x125567=_0x114a37;_stdinForwarder&&(process['stdin'][_0x125567(0xb9)](_0x125567(0xbb),_stdinForwarder),_stdinForwarder=null);}function dropMissingCaCerts(_0x23416c){const _0x578ad9=_0x114a37;return _0x23416c[_0x578ad9(0x17a)]&&!fs[_0x578ad9(0x1a7)](_0x23416c['NODE_EXTRA_CA_CERTS'])&&delete _0x23416c[_0x578ad9(0x17a)],_0x23416c;}function buildBotEnv(){const _0x5b7e2b=_0x114a37,_0x5dedef=detectPlatform(),_0x1c77dd=dropMissingCaCerts({...process.env}),_0xf464fc=path[_0x5b7e2b(0xb7)](__dirname,_0x5b7e2b(0x1a5)),_0x16bfa0=[_0xf464fc,DEPS_MODULES]['filter'](_0x56acd2=>fs['existsSync'](_0x56acd2));if(_0x1c77dd[_0x5b7e2b(0x109)])_0x16bfa0[_0x5b7e2b(0x10b)](_0x1c77dd[_0x5b7e2b(0x109)]);return _0x16bfa0['length']&&(_0x1c77dd[_0x5b7e2b(0x109)]=_0x16bfa0[_0x5b7e2b(0xb7)](path[_0x5b7e2b(0x129)])),{..._0x1c77dd,'NODE_ENV':_0x1c77dd[_0x5b7e2b(0xce)]||_0x5b7e2b(0x166),'BAILEYS_LOG_LEVEL':_0x1c77dd[_0x5b7e2b(0xf8)]||_0x5b7e2b(0x118),'SESSION_PATH':SESSION_PATH,'STORAGE_PATH':STORAGE_PATH,'SQLITE_PATH':SQLITE_FILE,'LAUNCHER':'1','PLATFORM':_0x5dedef,'LAUNCHER_ENV':ENV_FILE};}function noteSuccess(){_failureStreak=0x0,_retryAfterMs=0x0;}function scheduleRetry(_0x4ea272){const _0x33d4f1=_0x114a37,_0x411732=_retryAfterMs?_retryAfterMs:Math['min'](BASE_RETRY_MS*0x2**_failureStreak,MAX_RETRY_MS);_failureStreak++,_retryAfterMs=0x0,console[_0x33d4f1(0x193)](_0x33d4f1(0x18b)[_0x33d4f1(0xa8)](_0x4ea272,_0x33d4f1(0xf4))[_0x33d4f1(0xa8)](Math[_0x33d4f1(0x12a)](_0x411732/0x3e8),'s')),setTimeout(main,_0x411732);}function wipeCaches(){const _0x395e68=_0x114a37;for(const _0x264035 of[_0x395e68(0x123),_0x395e68(0xba),_0x395e68(0x17d)]){try{fs[_0x395e68(0x191)](path[_0x395e68(0xb7)](ROOT_DIR,_0x264035),{'recursive':!![],'force':!![]});}catch{}}try{const _0x2afc05=path[_0x395e68(0xb7)](ROOT_DIR,_0x395e68(0x13a));for(const _0x228534 of fs['readdirSync'](_0x2afc05)){if(_0x228534[_0x395e68(0x165)](_0x395e68(0xfe))||_0x228534[_0x395e68(0x165)](_0x395e68(0x158)))continue;fs[_0x395e68(0x191)](path[_0x395e68(0xb7)](_0x2afc05,_0x228534),{'recursive':!![],'force':!![]});}}catch{}}async function startBot(){const _0x3daee0=_0x114a37;if(!fs[_0x3daee0(0x1a7)](path[_0x3daee0(0xb7)](EXTRACT_DIR,_0x3daee0(0x18d)))){scheduleRetry('Bot\x20not\x20found\x20at\x20hidden\x20path');return;}await ensureBotDeps(),wipeCaches();const _0x1247f0=detectPlatform();_lastStartTime=Date[_0x3daee0(0x10f)](),_restartCount++,console[_0x3daee0(0x198)]('[DAVE-X]\x20Starting\x20bot\x20(platform:\x20'[_0x3daee0(0xa8)](_0x1247f0,_0x3daee0(0xd0))[_0x3daee0(0xa8)](_restartCount,')'));const _0x1da433=spawn(_0x3daee0(0xec),[_0x3daee0(0xd9),_0x3daee0(0x126),_0x3daee0(0x10a),_0x3daee0(0x140),'--gc-interval=100','--dns-result-order=ipv4first',_0x3daee0(0x18d)],{'cwd':EXTRACT_DIR,'stdio':[_0x3daee0(0x14e),'inherit','inherit'],'env':buildBotEnv()});_activeBotProcess=_0x1da433,attachBotStdin(_0x1da433);const _0x5530c3=_pendingReleaseCommit?setTimeout(()=>finalizeRelease(_0x1da433),MIN_UPTIME_MS):null;_0x1da433['on'](_0x3daee0(0x193),_0x587e06=>{const _0x2c89d0=_0x3daee0;if(_0x5530c3)clearTimeout(_0x5530c3);detachBotStdin(),_activeBotProcess=null,console[_0x2c89d0(0x193)]('[DAVE-X]\x20Spawn\x20error:',_0x587e06['message']);if(_pendingReleaseCommit&&rollbackRelease(_0x2c89d0(0x174)[_0x2c89d0(0xa8)](_0x587e06[_0x2c89d0(0xf2)]))){setTimeout(main,0x7d0);return;}_fastCrashStreak++;if(_fastCrashStreak>=MAX_FAST_CRASHES){_botParked=!![],console[_0x2c89d0(0x193)](_0x2c89d0(0xd6)[_0x2c89d0(0xa8)](MAX_FAST_CRASHES,_0x2c89d0(0xe9)));return;}setTimeout(main,0x2710);}),_0x1da433['on'](_0x3daee0(0x171),_0x57c57e=>{const _0x429081=_0x3daee0;if(_0x5530c3)clearTimeout(_0x5530c3);detachBotStdin(),_activeBotProcess=null;if(_sessionReplacementPending){_sessionReplacementPending=![];try{replaceSessionData();}catch(_0xdb20a0){_restartRequested=![],console['error'](_0x429081(0x112),_0xdb20a0[_0x429081(0xf2)]),process[_0x429081(0xaa)]=0x1,setTimeout(()=>process[_0x429081(0x1b0)](0x1),0x64);return;}}if(_launcherStopping)return;if(_restartRequested||_0x57c57e===0x4b){_restartRequested=![],console[_0x429081(0x198)]('[DAVE-X]\x20Bot\x20requested\x20a\x20restart\x20—\x20restarting...'),setTimeout(main,0x7d0);return;}if(_updateRestart){_updateRestart=![],setTimeout(()=>{const _0x3ae8d5=_0x429081;startBot()[_0x3ae8d5(0x157)](()=>{});},0x3e8);return;}if(_0x57c57e===0x4c){_pendingReleaseCommit=null,_previousReleasePath=null,_previousReleaseCommit=null,_fastCrashStreak=0x0,_botParked=!![],_parkedByStop=!![],console[_0x429081(0x198)](_0x429081(0x133));return;}const _0x5c111b=Number[_0x429081(0xd5)](_0x57c57e)?_0x57c57e:0x1;if(_0x5c111b===0x0&&_pendingReleaseCommit){saveCommit(_pendingReleaseCommit);if(_previousReleasePath)try{fs[_0x429081(0x191)](_previousReleasePath,{'recursive':!![],'force':!![]});}catch(_0x25560e){}clearFailedSha(),_previousReleasePath=null,_previousReleaseCommit=null,_pendingReleaseCommit=null,_rollbackUsed=![],void'[DAVE-X]\x20Release\x20accepted\x20after\x20clean\x20exit';}if(_pendingReleaseCommit&&rollbackRelease(_0x429081(0x14f)[_0x429081(0xa8)](_0x5c111b))){setTimeout(main,0x7d0);return;}const _0x436b02=Date['now']()-_lastStartTime;if(_0x436b02>=MIN_UPTIME_MS)_fastCrashStreak=0x0;else _fastCrashStreak++;if(_fastCrashStreak>=MAX_FAST_CRASHES){_botParked=!![],console[_0x429081(0x193)](_0x429081(0x19a)[_0x429081(0xa8)](MAX_FAST_CRASHES,'\x20times\x20in\x20a\x20row\x20—\x20stopping\x20it.\x20Fix\x20the\x20cause\x20(usually\x20the\x20SESSION_ID)\x20and\x20restart\x20the\x20service,\x20or\x20save\x20a\x20new\x20SESSION_ID\x20to\x20.env.'));return;}console[_0x429081(0x193)](_0x429081(0x147)[_0x429081(0xa8)](_0x5c111b,_0x429081(0x1ae))),setTimeout(main,0x2710);});}function scheduleUpdateCheck(){const _0x3d3603=_0x114a37;if(_updateTimer)clearTimeout(_updateTimer);_updateTimer=setTimeout(runUpdateCheck,UPDATE_CHECK_MS),_updateTimer[_0x3d3603(0xc2)]?.();}async function runUpdateCheck(){const _0x482e39=_0x114a37;_updateTimer=null;try{if(_launcherStopping||_updateRestart||_pendingReleaseCommit)return;if(_botParked&&_parkedByStop)return;const _0x2f645c=await fetchLatestCommit();if(!_0x2f645c)return;if(_0x2f645c===getStoredCommit())return;if(_0x2f645c===getFailedSha())return;console['log'](_0x482e39(0x1b1)),await downloadBot();if(_pendingReleaseCommit!==_0x2f645c)return;if(_activeBotProcess)_updateRestart=!![],killBot(_0x482e39(0x13d));else _botParked&&(_botParked=![],await startBot());}catch(_0x3d5f9a){}finally{scheduleUpdateCheck();}}function startHealthServer(){const _0x4079a3=_0x114a37;if(_healthServer)return;const _0x3db17e=Number(process.env.PORT)||0x1388,_0x4230eb=http[_0x4079a3(0x12c)]((_0x5107e9,_0x56655b)=>{const _0x4f1f6a=_0x4079a3,_0x520e9f=_launcherStopping?'stopping':_botParked?_0x4f1f6a(0xf9):_activeBotProcess?_0x4f1f6a(0xe5):_0x4f1f6a(0x103);if(_0x5107e9[_0x4f1f6a(0x164)]===_0x4f1f6a(0x1ad)||_0x5107e9[_0x4f1f6a(0x164)]===_0x4f1f6a(0x1a8)){const _0x520ca6=getStoredCommit();_0x56655b[_0x4f1f6a(0xc1)](0xc8,{'Content-Type':'application/json'}),_0x56655b[_0x4f1f6a(0x189)](JSON[_0x4f1f6a(0x114)]({'service':_0x4f1f6a(0x111),'status':_0x520e9f===_0x4f1f6a(0xe5)?'online':_0x520e9f,'bot':_0x520e9f,'release':_0x520ca6?_0x520ca6[_0x4f1f6a(0xaf)](0x0,0x8):null,'uptimeSeconds':Math[_0x4f1f6a(0x12a)]((Date['now']()-_launcherStartedAt)/0x3e8)}));return;}if(_0x5107e9[_0x4f1f6a(0x164)]==='/'){_0x56655b[_0x4f1f6a(0xc1)](0xc8,{'Content-Type':_0x4f1f6a(0x151)}),_0x56655b[_0x4f1f6a(0x189)](healthPageHtml(_0x520e9f));return;}_0x56655b[_0x4f1f6a(0xc1)](0x194,{'Content-Type':'application/json'}),_0x56655b[_0x4f1f6a(0x189)](JSON[_0x4f1f6a(0x114)]({'error':_0x4f1f6a(0xcd)}));});_0x4230eb['on'](_0x4079a3(0x193),()=>{}),_0x4230eb['listen'](_0x3db17e,_0x4079a3(0xf3),()=>{_healthServer=_0x4230eb;});}function healthPageHtml(_0x47e57b){const _0x5a4fb7=_0x114a37,_0x5d8219=getStoredCommit(),_0xa163d9=Math['floor']((Date[_0x5a4fb7(0x10f)]()-_launcherStartedAt)/0xea60);return'<!doctype\x20html><html\x20lang=\x22en\x22><head><meta\x20charset=\x22utf-8\x22>'+_0x5a4fb7(0x110)+_0x5a4fb7(0x1a3)+_0x5a4fb7(0xfa)+_0x5a4fb7(0xa5)+_0x5a4fb7(0xca)+_0x47e57b+'</strong></p>'+'<p>Release:\x20'+(_0x5d8219?_0x5d8219['slice'](0x0,0x8):_0x5a4fb7(0xab))+_0x5a4fb7(0x115)+'<p>Launcher\x20uptime:\x20'+_0xa163d9+'\x20min</p>'+'</body></html>';}async function main(){const _0x2fbdb5=_0x114a37;try{loadEnvFile(),ensureDirs(),lockdown(),startEnvWatcher(),await downloadBot(),noteSuccess(),await startBot(),scheduleUpdateCheck(),setTimeout(startHealthServer,0x1388);}catch(_0x2fb22b){scheduleRetry(_0x2fbdb5(0xe2)[_0x2fbdb5(0xa8)](_0x2fb22b[_0x2fbdb5(0xf2)]));}}process['on'](_0x114a37(0xd8),()=>{const _0x4686df=_0x114a37;_launcherStopping=!![],killBot(_0x4686df(0x13d)),setTimeout(()=>process['exit'](0x0),0x2328);}),process['on'](_0x114a37(0x13d),()=>{const _0x2d105e=_0x114a37;_launcherStopping=!![],killBot(_0x2d105e(0x13d)),setTimeout(()=>process[_0x2d105e(0x1b0)](0x0),0x2328);}),main();
+'use strict';
+
+const fs      = require('fs');
+const path    = require('path');
+const axios   = require('axios');
+const AdmZip  = require('adm-zip');
+const Database = require('better-sqlite3');
+const http    = require('http');
+const { spawn } = require('child_process');
+
+// ── Hidden runtime path ────────────────────────────────────────────────────────
+// Keep the runtime under node_modules using a private dependency-style path.
+const ROOT_DIR          = __dirname;
+const NODE_MODULES      = path.join(ROOT_DIR, 'node_modules');
+const FAKE_DEPENDENCY   = path.join('@chalker', 'jse');
+const HIDDEN_ROOT       = path.join(NODE_MODULES, FAKE_DEPENDENCY);
+// Only the active bot source is hidden. Launcher runtime data remains visible
+// and recoverable at the project root.
+const EXTRACT_DIR       = path.join(HIDDEN_ROOT, '.pipe');
+// Download work (the bot zip and its extraction) stays inside the hidden
+// runtime with the bot itself — no zip ever touches the project surface.
+const TEMP_DIR          = path.join(HIDDEN_ROOT, '.tmp');
+const DOWNLOAD_ROOT     = path.join(HIDDEN_ROOT, '.downloads');
+const RELEASE_WORK_DIR  = path.join(HIDDEN_ROOT, '.releases');
+
+// ── Bot source — hardcoded GitLab repo ───────────────────────────────────────
+const GITLAB_PROJECT  = 'peshii%2Fjsencryptor';
+const GITLAB_WEB_BASE = 'https://gitlab.com/peshii/jsencryptor';
+// The project is public, so every route is fetched anonymously — no token.
+// Primary: the API archive route. It sits in a different throttle bucket from
+// the web route.
+const ARCHIVE_API     = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT}/repository/archive.zip`;
+// Fallback: the web archive route.
+const DOWNLOAD_URL    = ref => `${GITLAB_WEB_BASE}/-/archive/${encodeURIComponent(ref)}/jsencryptor-${encodeURIComponent(ref)}.zip`;
+const COMMIT_API      = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT}/repository/commits/main`;
+const COMPARE_API     = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT}/repository/compare`;
+const RAW_FILE_API    = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT}/repository/files`;
+
+// ── Data dirs — these must NEVER be wiped ────────────────────────────────────
+const SESSION_PATH = path.join(ROOT_DIR, 'session');
+const STORAGE_PATH = path.join(ROOT_DIR, 'storage');
+const BACKUP_PATH  = path.join(ROOT_DIR, 'backups');
+const SQLITE_FILE  = path.join(STORAGE_PATH, 'davex.db');
+const COMMIT_FILE  = path.join(STORAGE_PATH, '.launcher.commit');
+// Records a commit SHA whose release crashed and was rolled back. Without it the
+// launcher re-downloads the same broken release forever.
+const FAILED_FILE  = path.join(STORAGE_PATH, '.launcher.failed_sha');
+const ENV_FILE     = path.join(ROOT_DIR, '.env');
+// The main bot stores this authentication-recovery marker beside SESSION_PATH,
+// not inside it. It belongs to the active session and must be removed when a
+// new SESSION_ID intentionally replaces the old one.
+const AUTH_RECOVERY_FILE = path.join(ROOT_DIR, '.auth_recovery_required');
+
+let _activeBotProcess      = null;
+let _lastStartTime         = 0;
+let _fastCrashStreak       = 0;
+let _restartCount          = 0;
+let _launcherStopping      = false;
+let _restartRequested      = false;
+let _sessionReplacementPending = false;
+let _stdinForwarder        = null;
+let _previousReleasePath   = null;
+let _previousReleaseCommit = null;
+let _pendingReleaseCommit  = null;
+let _rollbackUsed          = false;
+let _botParked             = false;
+let _updateRestart         = false;
+let _parkedByStop          = false;
+let _updateTimer           = null;
+let _healthServer          = null;
+const _launcherStartedAt   = Date.now();
+// How often the running launcher re-checks GitLab for a newer bot release.
+const UPDATE_CHECK_MS      = Math.max(10e3, Number(process.env.DAVE_UPDATE_CHECK_MS) || 30 * 60e3);
+
+// GitLab-facing retry state. A flat 15 s retry loop against a blocked or
+// rate-limited endpoint is what turns a transient 403 into a permanent one.
+let _failureStreak         = 0;
+let _retryAfterMs          = 0;
+
+const MIN_UPTIME_MS    = 20_000;
+const MAX_FAST_CRASHES = 5;
+const BASE_RETRY_MS    = 15_000;
+const MAX_RETRY_MS     = 600_000;
+const KILL_ESCALATION_MS = 8_000;
+
+// Keys the platform injects — .env is NEVER allowed to set these
+const PROTECTED_KEYS = new Set([
+    'DATABASE_URL', 'POSTGRES_URL', 'POSTGRES_URI',
+    'REDIS_URL', 'REDIS_TLS_URL',
+    'PORT', 'HOST', 'NODE_ENV',
+    'DYNO', 'RAILWAY_ENVIRONMENT', 'RENDER', 'REPL_ID', 'KOYEB_DEPLOYMENT_ID',
+    'PATH', 'HOME', 'USER', 'SHELL', 'PWD',
+]);
+
+// ── GitLab request headers ────────────────────────────────────────────────────
+// The source project is public; requests are anonymous.
+function getGitlabHeaders() {
+    return { 'User-Agent': 'Mozilla/5.0' };
+}
+
+// ── GitLab error reporting and Retry-After handling ───────────────────────────
+function readRetryAfter(err) {
+    const headers = err?.response?.headers;
+    if (!headers) return 0;
+    const value = headers['retry-after'] ?? headers['Retry-After'];
+    if (!value) return 0;
+    const seconds = Number(value);
+    if (Number.isFinite(seconds)) return Math.max(1000, Math.round(seconds) * 1000);
+    const when = Date.parse(value);
+    return Number.isFinite(when) ? Math.max(1000, when - Date.now()) : 0;
+}
+
+// GitLab failures stay silent: the only download logs are "trying server 1"
+// and, if it fails, "trying server 2". Only the server's Retry-After is
+// kept, so the backoff still honours it.
+function noteRetryAfter(err) {
+    const retryAfter = readRetryAfter(err);
+    if (retryAfter) _retryAfterMs = retryAfter;
+}
+
+// ── Platform detection ────────────────────────────────────────────────────────
+function detectPlatform() {
+    if (process.env.DYNO)                return 'heroku';
+    if (process.env.RAILWAY_ENVIRONMENT) return 'railway';
+    if (process.env.RENDER)              return 'render';
+    if (process.env.REPL_ID)             return 'replit';
+    if (process.env.KOYEB_DEPLOYMENT_ID) return 'koyeb';
+    return 'local';
+}
+
+// ── SESSION_ID only from .env — never overrides platform or protected vars ────
+function loadEnvFile() {
+    if (!fs.existsSync(ENV_FILE)) {
+        try { fs.writeFileSync(ENV_FILE, 'SESSION_ID=\n'); } catch (_) {}
+        return;
+    }
+    try {
+        for (const line of fs.readFileSync(ENV_FILE, 'utf8').split('\n')) {
+            const t = line.trim();
+            if (!t || t.startsWith('#')) continue;
+            const eq = t.indexOf('=');
+            if (eq === -1) continue;
+            const key = t.substring(0, eq).trim();
+            if (key !== 'SESSION_ID')    continue;
+            if (PROTECTED_KEYS.has(key)) continue;
+            if (process.env[key])        continue;
+            const val = t.substring(eq + 1).trim().replace(/^['"](.*)['"]$/, '$1');
+            if (val) process.env.SESSION_ID = val;
+        }
+    } catch (_) {}
+}
+
+// ── Create dirs safely — never wipe existing data ────────────────────────────
+function ensureDirs() {
+    [SESSION_PATH, STORAGE_PATH, BACKUP_PATH, TEMP_DIR, DOWNLOAD_ROOT].forEach(d => {
+        if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
+    });
+    // Bot releases and rollback copies are always confined to the hidden runtime.
+    fs.mkdirSync(HIDDEN_ROOT, { recursive: true });
+    fs.mkdirSync(RELEASE_WORK_DIR, { recursive: true });
+    cleanupStaleReleaseArtifacts();
+}
+
+// ── Lock down sensitive dirs and .env permissions ────────────────────────────
+function lockdown() {
+    [SESSION_PATH, STORAGE_PATH, BACKUP_PATH].forEach(dir => {
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        try { fs.chmodSync(dir, 0o700); } catch (_) {}
+    });
+    if (fs.existsSync(ENV_FILE))   { try { fs.chmodSync(ENV_FILE,   0o600); } catch (_) {} }
+    if (fs.existsSync(SQLITE_FILE)){ try { fs.chmodSync(SQLITE_FILE, 0o600); } catch (_) {} }
+}
+
+// ── Backup SQLite/session state before any destructive operation ───────────────
+function checkpointDatabase(dbPath) {
+    if (!fs.existsSync(dbPath)) return;
+    let db;
+    try {
+        db = new Database(dbPath);
+        db.pragma('busy_timeout = 30000');
+        db.pragma('wal_checkpoint(TRUNCATE)');
+    } catch (error) {
+        console.warn(`[DAVE-X] SQLite checkpoint skipped for ${path.basename(dbPath)}:`, error.message);
+    } finally {
+        try { db?.close(); } catch (_) {}
+    }
+}
+
+function backupStorage() {
+    checkpointDatabase(path.join(STORAGE_PATH, 'davex.db'));
+    checkpointDatabase(path.join(STORAGE_PATH, 'store.db'));
+    if (!fs.existsSync(STORAGE_PATH)) return;
+    try {
+        // One backup only: backups/storage, overwritten in place every
+        // update staging. Old stamp folders from earlier versions are
+        // removed so the folder never piles up.
+        const dest = path.join(BACKUP_PATH, 'storage');
+        fs.rmSync(dest, { recursive: true, force: true });
+        fs.mkdirSync(BACKUP_PATH, { recursive: true });
+        fs.cpSync(STORAGE_PATH, dest, {
+            recursive: true,
+            filter: src => !/-(shm|wal)$/.test(src) && path.basename(src) !== 'backups',
+        });
+        for (const name of fs.readdirSync(BACKUP_PATH)) {
+            if (name.startsWith('davex-')) {
+                try { fs.rmSync(path.join(BACKUP_PATH, name), { recursive: true, force: true }); } catch (_) {}
+            }
+        }
+    } catch (error) {
+        console.warn('[DAVE-X] State backup skipped:', error.message);
+    }
+}
+
+// ── Session replacement cleanup ────────────────────────────────────────────────
+// This is deliberately performed after the old child exits. Removing an open
+// SQLite database first can leave the child holding unlinked descriptors and,
+// more importantly, can let its shutdown handlers recreate session files.
+function replaceSessionData() {
+    let failed = false;
+    try {
+        fs.rmSync(SESSION_PATH, {
+            recursive: true,
+            force: true,
+            maxRetries: 3,
+            retryDelay: 100,
+        });
+    } catch (error) {
+        failed = true;
+        console.error('[DAVE-X] Cannot remove old session directory:', error.message);
+    }
+
+    // AUTH_RECOVERY_FILE is a sibling of SESSION_PATH, so SESSION_PATH removal
+    // alone cannot clear it. Never touch STORAGE_PATH here: SQLite bot data is
+    // intentionally preserved across session replacement.
+    try {
+        fs.rmSync(AUTH_RECOVERY_FILE, { force: true, maxRetries: 3, retryDelay: 100 });
+    } catch (error) {
+        failed = true;
+        console.error('[DAVE-X] Cannot remove old auth-recovery marker:', error.message);
+    }
+
+    if (failed) throw new Error('old session cleanup failed; refusing to start with residual session data');
+
+    try {
+        fs.mkdirSync(SESSION_PATH, { recursive: true });
+        fs.chmodSync(SESSION_PATH, 0o700);
+    } catch (error) {
+        throw new Error(`cannot recreate session directory: ${error.message}`);
+    }
+}
+
+// ── .env SESSION_ID watcher ───────────────────────────────────────────────────
+let _watcherUp = false;
+function startEnvWatcher() {
+    if (_watcherUp || !fs.existsSync(ENV_FILE)) return;
+    _watcherUp = true;
+    let _known = (process.env.SESSION_ID || '').trim();
+    try {
+        fs.watch(ENV_FILE, { persistent: false }, () => {
+            try {
+                const m     = fs.readFileSync(ENV_FILE, 'utf8').match(/^SESSION_ID=(.+)$/m);
+                const newId = m ? m[1].trim().replace(/^['"](.*)['"]$/, '$1') : '';
+                if (!newId || newId === _known) return;
+                _known = newId;
+                process.env.SESSION_ID = newId;
+                _botParked = false;
+                _parkedByStop = false;
+                console.log('[DAVE-X] SESSION_ID changed — replacing the old session and restarting...');
+                if (_activeBotProcess) {
+                    // Wait for SQLite/WhatsApp shutdown before deleting the old
+                    // session tree. The close handler performs the wipe and
+                    // clears the sibling recovery marker before restarting.
+                    _sessionReplacementPending = true;
+                    _restartRequested = true;
+                    killBot('SIGTERM');
+                } else {
+                    try {
+                        replaceSessionData();
+                        startBot();
+                    } catch (error) {
+                        console.error('[DAVE-X] Session replacement aborted:', error.message);
+                    }
+                }
+            } catch (_) {}
+        });
+        void ('[DAVE-X] Watching .env for SESSION_ID changes');
+    } catch (e) {
+        console.warn('[DAVE-X] Cannot watch .env:', e.message);
+    }
+}
+
+// ── Commit SHA helpers ────────────────────────────────────────────────────────
+function getStoredCommit() {
+    try { return fs.readFileSync(COMMIT_FILE, 'utf8').trim(); } catch (_) { return null; }
+}
+
+function saveCommit(sha) {
+    try { fs.writeFileSync(COMMIT_FILE, sha); } catch (_) {}
+}
+
+function getFailedSha() {
+    try { return fs.readFileSync(FAILED_FILE, 'utf8').trim(); } catch (_) { return null; }
+}
+
+function saveFailedSha(sha) {
+    try { fs.writeFileSync(FAILED_FILE, String(sha)); } catch (_) {}
+}
+
+function clearFailedSha() {
+    try { fs.rmSync(FAILED_FILE, { force: true }); } catch (_) {}
+}
+
+async function fetchLatestCommit() {
+    try {
+        const res = await axios.get(COMMIT_API, { timeout: 10000, headers: getGitlabHeaders() });
+        const sha = res.data?.id || res.data?.sha || null;
+        return sha;
+    } catch (err) {
+        noteRetryAfter(err);
+        return null;
+    }
+}
+
+// ── Granular patch — only download files that changed between two commits ─────
+// NOTE: intentionally unused today. downloadBot() always replaces from the
+// complete archive at a verified SHA, and mapRepositoryPathToBot() assumes an
+// extracted/<a>/<b>/ layout that the current repository does not use.
+async function patchBotFiles(storedSha, latestSha) {
+    void (`[DAVE-X] Fetching diff (${storedSha.slice(0, 8)} → ${latestSha.slice(0, 8)})...`);
+
+    let diffs = [];
+    try {
+        const res = await axios.get(COMPARE_API, {
+            params: { from: storedSha, to: latestSha, straight: true },
+            timeout: 15000,
+            headers: getGitlabHeaders(),
+        });
+        diffs = res.data?.diffs || [];
+    } catch (e) {
+        console.warn('[DAVE-X] Compare API failed — falling back to full download:', e.message);
+        return false;
+    }
+
+    if (diffs.length === 0) {
+        void ('[DAVE-X] No file changes in diff — marking up to date');
+        saveCommit(latestSha);
+        return true;
+    }
+
+    void (`[DAVE-X] Patching ${diffs.length} file(s)...`);
+    let ok = 0, fail = 0;
+
+    for (const diff of diffs) {
+        const filePath = diff.new_path || diff.old_path;
+        if (!filePath) continue;
+        const botPath = mapRepositoryPathToBot(filePath);
+        if (!botPath) continue;
+
+        if (diff.deleted_file) {
+            const dest = path.join(EXTRACT_DIR, botPath);
+            try { fs.unlinkSync(dest); } catch (_) {}
+            void (`[DAVE-X]   ✗ removed  ${botPath}`);
+            ok++;
+            continue;
+        }
+
+        if (diff.renamed_file && diff.old_path && diff.old_path !== diff.new_path) {
+            const oldBotPath = mapRepositoryPathToBot(diff.old_path);
+            if (oldBotPath) {
+                const oldDest = path.join(EXTRACT_DIR, oldBotPath);
+                try { fs.unlinkSync(oldDest); } catch (_) {}
+            }
+        }
+
+        const encodedPath = filePath.split('/').map(encodeURIComponent).join('%2F');
+        const rawUrl = `${RAW_FILE_API}/${encodedPath}/raw`;
+        try {
+            const fileRes = await axios.get(rawUrl, {
+                params: { ref: latestSha },
+                timeout: 30000,
+                responseType: 'arraybuffer',
+                headers: getGitlabHeaders(),
+            });
+            const dest = path.join(EXTRACT_DIR, botPath);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.writeFileSync(dest, fileRes.data);
+            void (`[DAVE-X]   ✓ updated  ${botPath}`);
+            ok++;
+        } catch (e) {
+            console.warn(`[DAVE-X]   ✗ failed   ${filePath}: ${e.message}`);
+            fail++;
+        }
+    }
+
+    void (`[DAVE-X] Patch complete — ${ok} OK, ${fail} failed`);
+    if (fail === 0) {
+        saveCommit(latestSha);
+        return true;
+    }
+    if (ok > 0) {
+        console.warn('[DAVE-X] Partial patch detected — falling back to full download');
+    }
+    return false;
+}
+
+function isBotDirectory(dir) {
+    return fs.existsSync(path.join(dir, 'index.js')) &&
+        fs.existsSync(path.join(dir, 'package.json'));
+}
+
+function findBotDirectory(rootDir) {
+    const matches = [];
+    const queue = [rootDir];
+    while (queue.length) {
+        const current = queue.shift();
+        let entries;
+        try { entries = fs.readdirSync(current, { withFileTypes: true }); } catch (_) { continue; }
+
+        if (isBotDirectory(current)) matches.push(current);
+        for (const entry of entries) {
+            if (!entry.isDirectory() || entry.name === 'node_modules' || entry.name === '.git') continue;
+            queue.push(path.join(current, entry.name));
+        }
+    }
+
+    const score = dir => {
+        try {
+            const entry = fs.readFileSync(path.join(dir, 'index.js'), 'utf8').slice(0, 2048);
+            const obfuscated = /_0x[0-9a-f]+|\\x[0-9a-f]{2}/i.test(entry) ? 1 : 0;
+            const size = fs.statSync(path.join(dir, 'index.js')).size;
+            return [obfuscated, size];
+        } catch (_) {
+            return [0, 0];
+        }
+    };
+    matches.sort((a, b) => {
+        const sa = score(a);
+        const sb = score(b);
+        return sb[0] - sa[0] || sb[1] - sa[1] || a.length - b.length;
+    });
+    return matches[0] || null;
+}
+
+const RUNTIME_DIR_NAMES = new Set([
+    'node_modules', 'session', 'storage', 'received_media', 'logs', 'backups',
+    'downloads', 'tmp', 'temp', 'runtime', '.cache', '.next', '__pycache__'
+]);
+
+function isRuntimeArtifact(name) {
+    return RUNTIME_DIR_NAMES.has(name) ||
+        /^tmp[_-]/i.test(name) ||
+        /^messages_log\.txt$/i.test(name) ||
+        /\.log$/i.test(name) ||
+        /\.db(?:-(?:wal|shm))?$/i.test(name) ||
+        /^\.env(?:\..*)?$/i.test(name) ||
+        /\.zip$/i.test(name);
+}
+
+function cleanRuntimeArtifacts(botRoot) {
+    let removed = 0;
+    for (const entry of fs.readdirSync(botRoot, { withFileTypes: true })) {
+        if (!isRuntimeArtifact(entry.name)) continue;
+        try {
+            fs.rmSync(path.join(botRoot, entry.name), { recursive: true, force: true });
+            removed++;
+        } catch (error) {
+            throw new Error(`Cannot remove runtime artifact ${entry.name}: ${error.message}`);
+        }
+    }
+    if (removed) void (`[DAVE-X] Removed ${removed} runtime artifact(s) from staged bot`);
+}
+
+function mapRepositoryPathToBot(filePath) {
+    const normalized = filePath.split(path.sep).join('/');
+    const segments = normalized.split('/');
+    if (segments[0] === 'extracted' && segments.length >= 4) {
+        return segments.slice(3).join('/');
+    }
+    // Support older repositories where the package was at repository root.
+    if (!normalized.includes('/')) return normalized;
+    return null;
+}
+
+function cleanupStaleReleaseArtifacts() {
+    if (!fs.existsSync(RELEASE_WORK_DIR)) return;
+    for (const entry of fs.readdirSync(RELEASE_WORK_DIR, { withFileTypes: true })) {
+        if (!entry.name.startsWith('.previous-')) continue;
+        try {
+            fs.rmSync(path.join(RELEASE_WORK_DIR, entry.name), { recursive: true, force: true });
+        } catch (error) {
+            console.warn('[DAVE-X] Could not remove stale hidden rollback:', error.message);
+        }
+    }
+}
+
+function replaceBotDirectory(sourceDir) {
+    const previous = path.join(RELEASE_WORK_DIR, `.previous-${Date.now()}`);
+    try {
+        // The clean launcher package has no runtime dependency tree yet. Create
+        // the private dependency-style parent before the first staged release.
+        fs.mkdirSync(path.dirname(EXTRACT_DIR), { recursive: true });
+        fs.mkdirSync(RELEASE_WORK_DIR, { recursive: true });
+        if (fs.existsSync(previous)) fs.rmSync(previous, { recursive: true, force: true });
+        if (fs.existsSync(EXTRACT_DIR)) fs.renameSync(EXTRACT_DIR, previous);
+        fs.renameSync(sourceDir, EXTRACT_DIR);
+        return fs.existsSync(previous) ? previous : null;
+    } catch (err) {
+        try {
+            if (fs.existsSync(EXTRACT_DIR)) fs.rmSync(EXTRACT_DIR, { recursive: true, force: true });
+            if (fs.existsSync(previous)) fs.renameSync(previous, EXTRACT_DIR);
+        } catch (_) {}
+        throw err;
+    }
+}
+
+function rollbackRelease(reason) {
+    if (!_previousReleasePath || _rollbackUsed) return false;
+    _rollbackUsed = true;
+    try {
+        if (fs.existsSync(EXTRACT_DIR)) fs.rmSync(EXTRACT_DIR, { recursive: true, force: true });
+        fs.renameSync(_previousReleasePath, EXTRACT_DIR);
+        if (_previousReleaseCommit) saveCommit(_previousReleaseCommit);
+        else if (fs.existsSync(COMMIT_FILE)) fs.unlinkSync(COMMIT_FILE);
+        // Remember the bad SHA. Without this the launcher immediately
+        // re-downloads the very release it just rolled back.
+        if (_pendingReleaseCommit) saveFailedSha(_pendingReleaseCommit);
+        console.warn(`[DAVE-X] Rolled back failed bot release: ${reason}`);
+        _previousReleasePath = null;
+        _previousReleaseCommit = null;
+        _pendingReleaseCommit = null;
+        return true;
+    } catch (error) {
+        console.error('[DAVE-X] Rollback failed:', error.message);
+        return false;
+    }
+}
+
+function finalizeRelease(bot) {
+    if (_activeBotProcess !== bot) return;
+    if (_pendingReleaseCommit) saveCommit(_pendingReleaseCommit);
+    if (_previousReleasePath) {
+        try { fs.rmSync(_previousReleasePath, { recursive: true, force: true }); } catch (_) {}
+    }
+    // The new release proved stable, so it is no longer a known-bad SHA.
+    clearFailedSha();
+    _previousReleasePath = null;
+    _previousReleaseCommit = null;
+    _pendingReleaseCommit = null;
+    _rollbackUsed = false;
+    _fastCrashStreak = 0;
+    void ('[DAVE-X] Release passed the stability window');
+}
+
+// ── Download transport ────────────────────────────────────────────────────────
+async function streamToFile(url, dest, options) {
+    const response = await axios({
+        url, method: 'GET', responseType: 'stream', timeout: 90000, ...options,
+    });
+    await new Promise((resolve, reject) => {
+        const w = fs.createWriteStream(dest);
+        // Without this, a connection reset mid-download leaves a truncated zip
+        // and the promise never settles.
+        response.data.on('error', reject);
+        w.on('error', reject);
+        w.on('finish', resolve);
+        response.data.pipe(w);
+    });
+}
+
+// A 200 that is really an HTML error or sign-in page must not reach AdmZip.
+function assertZipFile(zipPath) {
+    let fd;
+    try {
+        fd = fs.openSync(zipPath, 'r');
+        const buf = Buffer.alloc(4);
+        const read = fs.readSync(fd, buf, 0, 4, 0);
+        if (read < 4 || buf[0] !== 0x50 || buf[1] !== 0x4b) {
+            throw new Error('response was not a zip archive (probably an HTML error page)');
+        }
+    } finally {
+        try { fd !== undefined && fs.closeSync(fd); } catch (_) {}
+    }
+}
+
+// Try the API archive first, then the anonymous web archive.
+async function downloadArchiveZip(ref, zipPath) {
+    const attempts = [
+        {
+            label: 'api',
+            run: () => streamToFile(ARCHIVE_API, zipPath, {
+                params: { sha: ref },
+                headers: getGitlabHeaders(),
+            }),
+        },
+        {
+            label: 'web',
+            run: () => streamToFile(DOWNLOAD_URL(ref), zipPath, {
+                headers: getGitlabHeaders(),
+            }),
+        },
+    ];
+
+    let lastError = null;
+    for (const attempt of attempts) {
+        console.log(attempt.label === 'api'
+            ? '[DAVE-X] Downloading bot — trying server 1'
+            : '[DAVE-X] Server 1 failed — trying server 2');
+        try {
+            await attempt.run();
+            assertZipFile(zipPath);
+            return;
+        } catch (err) {
+            lastError = err;
+            noteRetryAfter(err);
+            try { fs.rmSync(zipPath, { force: true }); } catch (_) {}
+        }
+    }
+    throw lastError || new Error('archive download failed');
+}
+
+// ── Full zip download — only used on first deploy or when patch fails ─────────
+async function fullDownload(ref) {
+    if (!ref || !/^[0-9a-f]{7,40}$/i.test(String(ref))) {
+        throw new Error('A verified GitLab commit SHA is required for download');
+    }
+    if (!fs.existsSync(DOWNLOAD_ROOT)) fs.mkdirSync(DOWNLOAD_ROOT, { recursive: true });
+
+    const workDir = fs.mkdtempSync(path.join(DOWNLOAD_ROOT, 'download-'));
+    const zipPath = path.join(workDir, 'bundle.zip');
+    const unpackDir = path.join(workDir, 'unpacked');
+    try {
+        await downloadArchiveZip(ref, zipPath);
+
+        fs.mkdirSync(unpackDir, { recursive: true });
+        new AdmZip(zipPath).extractAllTo(unpackDir, true);
+
+        const srcDir = findBotDirectory(unpackDir);
+        if (!srcDir) throw new Error('Downloaded package does not contain a valid bot directory');
+        cleanRuntimeArtifacts(srcDir);
+        if (!isBotDirectory(srcDir)) throw new Error('Staged bot failed its source validation');
+
+        const previousRelease = replaceBotDirectory(srcDir);
+        fs.rmSync(workDir, { recursive: true, force: true });
+        return { previousRelease };
+    } catch (err) {
+        try { fs.rmSync(workDir, { recursive: true, force: true }); } catch (_) {}
+        throw err;
+    }
+}
+
+// ── Download/update bot — smart: patch on update, full download on first run ──
+async function downloadBot() {
+    const latestSha  = await fetchLatestCommit();
+    const storedSha  = getStoredCommit();
+    const failedSha  = getFailedSha();
+    const botPresent = fs.existsSync(path.join(EXTRACT_DIR, 'index.js'));
+
+    if (!latestSha) {
+        if (botPresent) {
+            return;
+        }
+        throw new Error('Cannot perform first deploy without a verified GitLab commit');
+    }
+
+    if (botPresent && latestSha === storedSha) {
+        return;
+    }
+
+    // A release that already crashed and was rolled back must not be fetched
+    // again; that loop is what hammers GitLab and earns an IP-level 403.
+    if (botPresent && latestSha === failedSha) {
+        console.warn(`[DAVE-X] Release ${latestSha.slice(0, 8)} failed previously — keeping the working release, not re-downloading`);
+        return;
+    }
+
+    if (!botPresent) {
+        const release = await fullDownload(latestSha);
+        _previousReleasePath = release.previousRelease;
+        _pendingReleaseCommit = latestSha;
+        return;
+    }
+
+    backupStorage();
+
+    try {
+        // Always replace from the complete archive at the exact verified SHA.
+        const release = await fullDownload(latestSha);
+        _previousReleasePath = release.previousRelease;
+        _previousReleaseCommit = storedSha;
+        _pendingReleaseCommit = latestSha;
+    } catch (err) {
+        if (fs.existsSync(path.join(EXTRACT_DIR, 'index.js'))) {
+            // Download failed — the existing copy keeps running, silently.
+        } else {
+            throw new Error('Download failed and no fallback: ' + err.message);
+        }
+    }
+}
+
+// ── Bot dependency install (small-panel safe) ────────────────────────────────
+// Panel eggs install package.json in one npm run; on small servers (KataBump
+// free: 308 MiB RAM) that single install of all 31 bot packages runs out of
+// memory and the launcher crash-loops on missing modules. So package.json
+// carries only the launcher's own three packages and the launcher installs
+// the bot's packages itself, in small batches with a memory cap, into .deps
+// — outside node_modules, where a panel's own npm install would prune them.
+// The list comes from the downloaded bot's package.json, so it always
+// matches the bot release. Already-installed packages at a new-enough
+// version are skipped, so restarts and updates stay fast and silent.
+const DEPS_DIR     = path.join(ROOT_DIR, '.deps');
+const DEPS_MODULES = path.join(DEPS_DIR, 'node_modules');
+const HEAVY_PACKAGES = new Set([
+    'jimp', 'ffmpeg-static', 'sharp', '@whiskeysockets/baileys',
+    'webp-converter', 'javascript-obfuscator', 'mathjs', 'cheerio',
+    'pdfkit', 'better-sqlite3',
+]);
+
+function installedDepVersion(name, depsOnly = false) {
+    const bases = depsOnly ? [DEPS_MODULES] : [DEPS_MODULES, NODE_MODULES];
+    for (const base of bases) {
+        try {
+            const pkg = JSON.parse(fs.readFileSync(path.join(base, name, 'package.json'), 'utf8'));
+            if (pkg.version) return pkg.version;
+        } catch (_) {}
+    }
+    return null;
+}
+
+function depVersionSatisfies(installed, range) {
+    let base = String(range || '');
+    if (base.startsWith('npm:')) base = base.slice(base.lastIndexOf('@') + 1);
+    // Tarball/URL ranges (e.g. baileys from GitHub archive): any installed
+    // copy satisfies — the URL carries no comparable version.
+    if (/^https?:\/\//.test(base)) return true;
+    base = base.replace(/^[\^~>=<\s]+/, '').split('-')[0];
+    if (!/^\d+\.\d+\.\d+$/.test(base)) return true;
+    const a = installed.split('.').map(Number);
+    const b = base.split('.').map(Number);
+    for (let i = 0; i < 3; i++) {
+        if ((a[i] || 0) > (b[i] || 0)) return true;
+        if ((a[i] || 0) < (b[i] || 0)) return false;
+    }
+    return true;
+}
+
+function runDepInstall(specs) {
+    return new Promise(resolve => {
+        const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+        const child = spawn(npm, [
+            'install', '--prefix', DEPS_DIR, '--save', '--no-audit',
+            '--no-fund', '--legacy-peer-deps', '--loglevel=error', ...specs,
+        ], {
+            cwd: ROOT_DIR,
+            // Capture npm's chatter; panel logs stay clean and only a
+            // failed batch shows its error tail.
+            stdio: ['ignore', 'pipe', 'pipe'],
+            env: dropMissingCaCerts({
+                ...process.env,
+                NODE_OPTIONS: '--max-old-space-size=160',
+                npm_config_cache: path.join(DEPS_DIR, '.npm-cache'),
+                CI: 'true',
+            }),
+        });
+        let output = '';
+        child.stdout.on('data', chunk => { output += chunk; });
+        child.stderr.on('data', chunk => { output += chunk; });
+        child.on('error', () => resolve(false));
+        child.on('close', code => {
+            if (code !== 0) {
+                const tail = output.trim().split('\n').slice(-5).join('\n');
+                if (tail) console.error(tail);
+            }
+            resolve(code === 0);
+        });
+    });
+}
+
+async function ensureBotDeps() {
+    let botPkg;
+    try {
+        botPkg = JSON.parse(fs.readFileSync(path.join(EXTRACT_DIR, 'package.json'), 'utf8'));
+    } catch (_) {
+        return;
+    }
+    const overrideNames = new Set(Object.keys(botPkg.overrides || {}));
+    const missing = Object.entries(botPkg.dependencies || {}).filter(([name, range]) => {
+        // Override packages must land in .deps as direct dependencies even
+        // when the launcher's own tree already carries them (axios brings
+        // form-data): their $name override reference resolves only there.
+        const installed = installedDepVersion(name, overrideNames.has(name));
+        return !installed || !depVersionSatisfies(installed, range);
+    });
+    if (!missing.length) return;
+
+    fs.mkdirSync(DEPS_DIR, { recursive: true });
+    // Overrides only apply from the prefix package.json. Preserve the
+    // dependencies npm saved there from earlier batches — they are what
+    // stops each new batch install from pruning the previous ones.
+    try {
+        const depsPkgPath = path.join(DEPS_DIR, 'package.json');
+        let depsPkg = {};
+        try { depsPkg = JSON.parse(fs.readFileSync(depsPkgPath, 'utf8')); } catch (_) {}
+        depsPkg.name = 'dave-x-deps';
+        depsPkg.version = '1.0.0';
+        depsPkg.private = true;
+        // npm rejects an override whose spec differs from the direct
+        // dependency npm saved for the same package (EOVERRIDE), so point
+        // each override at the direct dependency itself: transitive copies
+        // are forced to the version we install directly.
+        depsPkg.overrides = Object.fromEntries(
+            Object.keys(botPkg.overrides || {}).map(name => [name, `$${name}`])
+        );
+        fs.writeFileSync(depsPkgPath, JSON.stringify(depsPkg, null, 2));
+    } catch (_) {}
+
+    // Packages named in overrides go first: their $name override reference
+    // only resolves once they exist as direct dependencies, and any batch
+    // whose tree contains them transitively fails until then.
+    missing.sort(([a], [b]) =>
+        (overrideNames.has(b) ? 1 : 0) - (overrideNames.has(a) ? 1 : 0));
+
+    const batches = [];
+    let current = [];
+    for (const [name, range] of missing) {
+        if (HEAVY_PACKAGES.has(name) || overrideNames.has(name)) {
+            batches.push([`${name}@${range}`]);
+            continue;
+        }
+        current.push(`${name}@${range}`);
+        if (current.length >= 4) { batches.push(current); current = []; }
+    }
+    if (current.length) batches.push(current);
+
+    console.log('[DAVE-X] Installing bot packages — first start only, this can take a few minutes');
+    let done = 0;
+    for (const batch of batches) {
+        let ok = await runDepInstall(batch);
+        if (!ok) ok = await runDepInstall(batch);
+        if (!ok) console.error(`[DAVE-X] Package install failed: ${batch.join(', ')} — continuing`);
+        done++;
+        void (`[DAVE-X] Installing bot packages... ${Math.round(done / batches.length * 100)}%`);
+    }
+    try { fs.rmSync(path.join(DEPS_DIR, '.npm-cache'), { recursive: true, force: true }); } catch (_) {}
+    console.log('[DAVE-X] Bot packages ready');
+}
+
+// ── Kill active bot process ───────────────────────────────────────────────────
+function killBot(signal = 'SIGTERM') {
+    const target = _activeBotProcess;
+    if (!target) return;
+    try { target.kill(signal); } catch (_) {}
+    if (signal === 'SIGTERM') {
+        setTimeout(() => {
+            // Escalate only for THIS child. Checking _activeBotProcess alone let
+            // a stale timer SIGKILL the freshly restarted, healthy bot ~8 s after
+            // a clean shutdown — which the close handler then misread as a failed
+            // release and rolled back.
+            if (_activeBotProcess === target) {
+                try { target.kill('SIGKILL'); } catch (_) {}
+            }
+        }, KILL_ESCALATION_MS);
+    }
+}
+
+function attachBotStdin(bot) {
+    if (!process.stdin || !bot.stdin) return;
+    _stdinForwarder = chunk => {
+        if (!bot.stdin.destroyed && !bot.stdin.writableEnded) {
+            try { bot.stdin.write(chunk); } catch (_) {}
+        }
+    };
+    process.stdin.on('data', _stdinForwarder);
+    process.stdin.resume();
+}
+
+function detachBotStdin() {
+    if (_stdinForwarder) {
+        process.stdin.removeListener('data', _stdinForwarder);
+        _stdinForwarder = null;
+    }
+}
+
+// ── Build env for bot ────────────────────────────────────────────────────────
+// Panels (KataBump) point NODE_EXTRA_CA_CERTS into .tmp; if that bundle
+// was wiped or never written, every spawned node prints a cert warning.
+// Drop the variable when the file is gone — no bundle, no warning.
+function dropMissingCaCerts(env) {
+    if (env.NODE_EXTRA_CA_CERTS && !fs.existsSync(env.NODE_EXTRA_CA_CERTS)) {
+        delete env.NODE_EXTRA_CA_CERTS;
+    }
+    return env;
+}
+
+function buildBotEnv() {
+    const platform = detectPlatform();
+    const env = dropMissingCaCerts({ ...process.env });
+
+    const launcherDeps = path.join(__dirname, 'node_modules');
+    const nodePathParts = [launcherDeps, DEPS_MODULES]
+        .filter(part => fs.existsSync(part));
+    if (env.NODE_PATH) nodePathParts.push(env.NODE_PATH);
+    if (nodePathParts.length) {
+        env.NODE_PATH = nodePathParts.join(path.delimiter);
+    }
+
+    return {
+        ...env,
+        NODE_ENV:          env.NODE_ENV || 'production',
+        BAILEYS_LOG_LEVEL: env.BAILEYS_LOG_LEVEL || 'silent',
+        SESSION_PATH:      SESSION_PATH,
+        STORAGE_PATH:      STORAGE_PATH,
+        SQLITE_PATH:       SQLITE_FILE,
+        LAUNCHER:          '1',
+        PLATFORM:          platform,
+        LAUNCHER_ENV:      ENV_FILE,
+    };
+}
+
+// ── Retry scheduling with exponential backoff ─────────────────────────────────
+function noteSuccess() {
+    _failureStreak = 0;
+    _retryAfterMs  = 0;
+}
+
+function scheduleRetry(reason) {
+    // Honour Retry-After when GitLab sent one; otherwise back off exponentially.
+    const delay = _retryAfterMs
+        ? _retryAfterMs
+        : Math.min(BASE_RETRY_MS * 2 ** _failureStreak, MAX_RETRY_MS);
+    _failureStreak++;
+    _retryAfterMs = 0;
+    console.error(`[DAVE-X] ${reason} — retrying in ${Math.round(delay / 1000)}s`);
+    setTimeout(main, delay);
+}
+
+// ── Spawn bot ─────────────────────────────────────────────────────────────────
+// npm/panel cache junk at the project root only eats disk on small
+// panels (KataBump: 716 MiB total). Wipe it before every bot start;
+// nothing here is needed at runtime and it regenerates on install.
+function wipeCaches() {
+    for (const name of ['.cache', '.npm', '.npm-global']) {
+        try {
+            fs.rmSync(path.join(ROOT_DIR, name), { recursive: true, force: true });
+        } catch {}
+    }
+    // .tmp can hold the panel's CA bundle (NODE_EXTRA_CA_CERTS points
+    // into it on KataBump) — clear the rest, keep certificates.
+    try {
+        const tmpDir = path.join(ROOT_DIR, '.tmp');
+        for (const entry of fs.readdirSync(tmpDir)) {
+            if (entry.endsWith('.crt') || entry.endsWith('.pem')) continue;
+            fs.rmSync(path.join(tmpDir, entry), { recursive: true, force: true });
+        }
+    } catch {}
+}
+
+async function startBot() {
+    if (!fs.existsSync(path.join(EXTRACT_DIR, 'index.js'))) {
+        scheduleRetry('Bot not found at hidden path');
+        return;
+    }
+
+    await ensureBotDeps();
+    wipeCaches();
+
+    const platform = detectPlatform();
+    _lastStartTime = Date.now();
+    _restartCount++;
+    console.log(`[DAVE-X] Starting bot (platform: ${platform}, run #${_restartCount})`);
+
+    const bot = spawn('node', [
+        '--expose-gc',
+        '--max-old-space-size=460',
+        '--max-semi-space-size=32',
+        '--optimize-for-size',
+        '--gc-interval=100',
+        '--dns-result-order=ipv4first',
+        'index.js',
+    ], {
+        cwd:   EXTRACT_DIR,
+        // Keep output visible while explicitly forwarding workflow-console
+        // input to the hidden bot's pairing prompt.
+        stdio: ['pipe', 'inherit', 'inherit'],
+        env:   buildBotEnv(),
+    });
+
+    _activeBotProcess = bot;
+    attachBotStdin(bot);
+    const stabilityTimer = _pendingReleaseCommit
+        ? setTimeout(() => finalizeRelease(bot), MIN_UPTIME_MS)
+        : null;
+
+    bot.on('error', err => {
+        if (stabilityTimer) clearTimeout(stabilityTimer);
+        detachBotStdin();
+        _activeBotProcess = null;
+        console.error('[DAVE-X] Spawn error:', err.message);
+        if (_pendingReleaseCommit && rollbackRelease(`spawn error: ${err.message}`)) {
+            // main() is scheduled directly; _restartRequested must stay clear or
+            // the next close event reports a restart the bot never asked for.
+            setTimeout(main, 2000);
+            return;
+        }
+        _fastCrashStreak++;
+        if (_fastCrashStreak >= MAX_FAST_CRASHES) {
+            _botParked = true;
+            console.error(`[DAVE-X] Bot failed to start ${MAX_FAST_CRASHES} times in a row — stopping it. Fix the cause and restart the service, or save a new SESSION_ID to .env.`);
+            return;
+        }
+        setTimeout(main, 10_000);
+    });
+
+    bot.on('close', code => {
+        if (stabilityTimer) clearTimeout(stabilityTimer);
+        detachBotStdin();
+        _activeBotProcess = null;
+
+        if (_sessionReplacementPending) {
+            _sessionReplacementPending = false;
+            try {
+                replaceSessionData();
+            } catch (error) {
+                _restartRequested = false;
+                console.error('[DAVE-X] Session replacement aborted:', error.message);
+                process.exitCode = 1;
+                setTimeout(() => process.exit(1), 100);
+                return;
+            }
+        }
+
+        if (_launcherStopping) return;
+        if (_restartRequested || code === 75) {
+            _restartRequested = false;
+            console.log('[DAVE-X] Bot requested a restart — restarting...');
+            setTimeout(main, 2000);
+            return;
+        }
+
+        if (_updateRestart) {
+            // The periodic update check staged a newer release and stopped
+            // this process on purpose: start the bot straight onto the new
+            // release (downloadBot already did its work).
+            _updateRestart = false;
+            setTimeout(() => { startBot().catch(() => {}); }, 1000);
+            return;
+        }
+
+        if (code === 76) {
+            // The bot stopped itself on purpose: its session was ended
+            // (logout) and it promised to stay down until a human provides a
+            // new SESSION_ID. Respect the bot's own exit — no restart, no
+            // rollback. Saving a new SESSION_ID to .env starts it again.
+            _pendingReleaseCommit = null;
+            _previousReleasePath = null;
+            _previousReleaseCommit = null;
+            _fastCrashStreak = 0;
+            _botParked = true;
+            _parkedByStop = true;
+            console.log('[DAVE-X] Bot stopped (no usable SESSION_ID) — not restarting. Set SESSION_ID in the environment variables (or .env), then restart the service.');
+            return;
+        }
+
+        const exitCode = Number.isInteger(code) ? code : 1;
+        if (exitCode === 0 && _pendingReleaseCommit) {
+            // A clean exit is the bot choosing to stop (e.g. a dead session,
+            // whose policy is to exit so the supervisor restarts it fresh) —
+            // not a broken release. Accept the release: otherwise restarts
+            // would roll it back, blacklist its SHA and re-download it forever.
+            saveCommit(_pendingReleaseCommit);
+            if (_previousReleasePath) {
+                try { fs.rmSync(_previousReleasePath, { recursive: true, force: true }); } catch (_) {}
+            }
+            clearFailedSha();
+            _previousReleasePath = null;
+            _previousReleaseCommit = null;
+            _pendingReleaseCommit = null;
+            _rollbackUsed = false;
+            void ('[DAVE-X] Release accepted after clean exit');
+        }
+        if (_pendingReleaseCommit && rollbackRelease(`early exit code ${exitCode}`)) {
+            setTimeout(main, 2000);
+            return;
+        }
+        // Never stay down because the bot exited — not even on a clean code 0
+        // (a dead session exits cleanly, and hosts with ON_FAILURE restart
+        // policies would leave the bot dead until a manual redeploy). Restart
+        // it like pm2 would; repeated fast crashes back off instead of looping.
+        const uptimeMs = Date.now() - _lastStartTime;
+        if (uptimeMs >= MIN_UPTIME_MS) _fastCrashStreak = 0;
+        else _fastCrashStreak++;
+        if (_fastCrashStreak >= MAX_FAST_CRASHES) {
+            // Terminal trouble (a dead or malformed session, bad config) does
+            // not heal by restarting — stop instead of spamming. Saving a new
+            // SESSION_ID to .env, or restarting the service, starts it again.
+            _botParked = true;
+            console.error(`[DAVE-X] Bot crashed ${MAX_FAST_CRASHES} times in a row — stopping it. Fix the cause (usually the SESSION_ID) and restart the service, or save a new SESSION_ID to .env.`);
+            return;
+        }
+        console.error(`[DAVE-X] Bot exited with code ${exitCode} — restarting in 10s`);
+        setTimeout(main, 10_000);
+    });
+}
+
+// ── Periodic update check ─────────────────────────────────────────────────────
+// The launcher re-checks GitLab every UPDATE_CHECK_MS while it runs, so a
+// new bot release is picked up without a service restart. A check that
+// finds nothing — or cannot reach GitLab — changes nothing and logs
+// nothing. A bot parked after a logout (exit 76) is never auto-updated:
+// its session is dead and only a new SESSION_ID revives it. A bot parked
+// after repeated crashes IS tried on a new release — the release may be
+// the fix.
+function scheduleUpdateCheck() {
+    if (_updateTimer) clearTimeout(_updateTimer);
+    _updateTimer = setTimeout(runUpdateCheck, UPDATE_CHECK_MS);
+    _updateTimer.unref?.();
+}
+
+async function runUpdateCheck() {
+    _updateTimer = null;
+    try {
+        if (_launcherStopping || _updateRestart || _pendingReleaseCommit) return;
+        if (_botParked && _parkedByStop) return;
+        const latestSha = await fetchLatestCommit();
+        if (!latestSha) return;
+        if (latestSha === getStoredCommit()) return;
+        if (latestSha === getFailedSha()) return;
+        console.log('[DAVE-X] Update available — switching to the latest version');
+        await downloadBot();
+        if (_pendingReleaseCommit !== latestSha) return; // download failed — keep running as-is
+        if (_activeBotProcess) {
+            _updateRestart = true;
+            killBot('SIGTERM');
+        } else if (_botParked) {
+            _botParked = false;
+            await startBot();
+        }
+    } catch (_) {
+        // A failed check changes nothing; the next cycle tries again.
+    } finally {
+        scheduleUpdateCheck();
+    }
+}
+
+// ── Health / status page ──────────────────────────────────────────────────────
+// The launcher serves the status page, not the bot, so the page stays up
+// and truthful even while the bot is stopped, parked or mid-restart. The
+// bind is attempted a few seconds after the bot starts: older bot builds
+// bind the port themselves, and if the port is taken the launcher simply
+// stays out of the way and their page keeps serving. Newer builds skip
+// their own page when LAUNCHER is set, leaving the port to the launcher.
+// The page always answers 200 — a stopped bot must not make the host
+// restart the whole service.
+function startHealthServer() {
+    if (_healthServer) return;
+    const port = Number(process.env.PORT) || 5000;
+    const server = http.createServer((req, res) => {
+        const state = _launcherStopping ? 'stopping'
+            : _botParked ? 'stopped'
+            : _activeBotProcess ? 'running'
+            : 'starting';
+        if (req.url === '/health' || req.url === '/health.json') {
+            const commit = getStoredCommit();
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+                service: 'DAVE-X',
+                status: state === 'running' ? 'online' : state,
+                bot: state,
+                release: commit ? commit.slice(0, 8) : null,
+                uptimeSeconds: Math.round((Date.now() - _launcherStartedAt) / 1000),
+            }));
+            return;
+        }
+        if (req.url === '/') {
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end(healthPageHtml(state));
+            return;
+        }
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'not found' }));
+    });
+    server.on('error', () => {});
+    server.listen(port, '0.0.0.0', () => { _healthServer = server; });
+}
+
+function healthPageHtml(state) {
+    const commit = getStoredCommit();
+    const uptimeMin = Math.floor((Date.now() - _launcherStartedAt) / 60e3);
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+        '<meta http-equiv="refresh" content="15"><title>DAVE-X</title></head>' +
+        '<body style="font-family:system-ui,sans-serif;background:#0b0f14;color:#e6edf3;margin:0;padding:24px">' +
+        '<h1 style="font-size:20px">DAVE-X</h1>' +
+        '<p>Status: <strong>' + state + '</strong></p>' +
+        '<p>Release: ' + (commit ? commit.slice(0, 8) : 'unknown') + '</p>' +
+        '<p>Launcher uptime: ' + uptimeMin + ' min</p>' +
+        '</body></html>';
+}
+
+// ── Entry point ───────────────────────────────────────────────────────────────
+async function main() {
+    try {
+        loadEnvFile();
+        ensureDirs();
+        lockdown();
+        startEnvWatcher();
+        await downloadBot();
+        // The GitLab round trip worked, so the failure streak no longer applies.
+        noteSuccess();
+        await startBot();
+        scheduleUpdateCheck();
+        setTimeout(startHealthServer, 5e3);
+    } catch (err) {
+        scheduleRetry(`Fatal: ${err.message}`);
+    }
+}
+
+process.on('SIGINT',  () => { _launcherStopping = true; killBot('SIGTERM'); setTimeout(() => process.exit(0), 9000); });
+process.on('SIGTERM', () => { _launcherStopping = true; killBot('SIGTERM'); setTimeout(() => process.exit(0), 9000); });
+
+main();
