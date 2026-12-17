@@ -32,6 +32,12 @@ Pair your number and copy the session ID:
 
 Panels and VPS work too — upload the files, set your session, start.
 
+> **Panel users (Pterodactyl / Courtney-style panels): use Node 22 or newer.**
+> Many panels default to Node 20, and DAVE-X will crash on startup with it.
+> Before starting, open your panel → **Startup** → **Docker image** and change
+> **Nodejs 20** to **Nodejs 22** (or newer), then restart the server.
+> If the console says `WRONG NODE VERSION`, this is the fix.
+
 ## Setup
 
 Set one variable and start:
